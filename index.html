@@ -571,6 +571,7 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
 
   function defaultState() {
     return {
+      preset: '',
       scale: 'small', days: 3,
       waiting: false, waitingBooths: BASE_BOOTHS,
       order: false, orderBooths: BASE_BOOTHS,
@@ -760,6 +761,7 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
     if (!p) return cloneState(state);
     var s = cloneState(state);
     resetSelections(s);
+    s.preset = p.id;
     s.scale = p.scale;
     s.days = 3;
     for (var k = 0; k < OPT_DEFS.length; k++) s[OPT_DEFS[k].key] = 0;
@@ -1159,7 +1161,7 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
     q.lines.forEach(function (l) { lineMap[l.key] = l; });
 
     /* 프리셋 활성 표시 */
-    var active = C.activePreset(state);
+    var active = state.preset || ''; //= C.activePreset(state);
     Array.prototype.forEach.call(document.querySelectorAll('#presets .preset'), function (b) {
       b.classList.toggle('active', b.getAttribute('data-preset') === active);
     });
