@@ -59,7 +59,7 @@ button{ touch-action:manipulation; }
 .hero-brand i{ width:8px; height:8px; border-radius:50%; background:var(--mint); display:inline-block; font-style:normal; }
 .hero-ver{ font-size:11.5px; font-weight:700; color:#BFE3D5; border:1px solid rgba(191,227,213,.35); border-radius:999px; padding:3px 9px; white-space:nowrap; }
 .hero h1{ margin:0 0 6px; font-size:23px; font-weight:800; letter-spacing:-0.025em; line-height:1.25; }
-.hero p{ margin:0; font-size:13px; color:#BFD9D0; line-height:1.5; }
+.hero p{ margin:0; font-size:13px; color:#BFD9D0; line-height:1.5; word-break:keep-all; }
 
 /* ── 레이아웃 ── */
 .wrap{
@@ -77,7 +77,7 @@ button{ touch-action:manipulation; }
 }
 .card-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
 .card-head-title{ display:flex; align-items:center; gap:7px; min-width:0; flex-wrap:wrap; }
-.card-head h2{ margin:0; font-size:17px; font-weight:800; letter-spacing:-0.02em; }
+.card-head h2{ margin:0; font-size:17px; font-weight:800; letter-spacing:-0.02em; word-break:keep-all; }
 .t-emoji{ font-size:18px; line-height:1; }
 .pill{ font-size:11.5px; font-weight:800; color:var(--mint-800); background:var(--mint-bg); border-radius:999px; padding:4px 10px; white-space:nowrap; }
 .pill-free{ color:var(--amber-700); background:var(--amber-bg); }
@@ -109,7 +109,7 @@ button{ touch-action:manipulation; }
 .preset.active .preset-name{ color:var(--mint-800); }
 
 .seg{ display:grid; gap:6px; }
-.seg-scale{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+.seg-scale{ grid-template-columns:repeat(2, minmax(0,1fr)); }
 .seg-days{ grid-template-columns:repeat(5, minmax(0,1fr)); }
 .seg-pg{ grid-template-columns:repeat(2, minmax(0,1fr)); }
 .seg-stamp, .seg-control{ grid-template-columns:repeat(3, minmax(0,1fr)); }
@@ -234,6 +234,170 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
 
 .foot-note{ margin:0 4px; font-size:11.5px; color:var(--muted); line-height:1.5; }
 
+/* ── 모드 탭 (표준 견적 / Tier 판정기 / 셀프 담기 / MICE 등록) ── */
+.mode-tabs{ max-width:1180px; margin:12px auto 0; padding:0 12px; display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:7px; }
+.mode-tab{ text-align:left; border:1.5px solid var(--line); background:#fff; border-radius:14px; padding:10px 11px; min-height:54px; color:var(--ink); cursor:pointer; display:flex; flex-direction:column; justify-content:center; gap:2px; min-width:0; transition:border-color .15s, background .15s, transform .08s; }
+.mode-tab:active{ transform:scale(0.985); }
+.mode-tab b{ font-size:13.5px; font-weight:800; line-height:1.3; word-break:keep-all; }
+.mode-tab small{ font-size:10.5px; color:var(--muted); line-height:1.3; }
+.mode-tab.active{ border-color:var(--mint-600); background:var(--mint-bg); box-shadow:inset 0 0 0 1px var(--mint-600); }
+.mode-tab.active b, .mode-tab.active small{ color:var(--mint-800); }
+#quotePanel, #tierPanel, #selfPanel, #micePanel{ display:flex; flex-direction:column; gap:14px; min-width:0; }
+@media (min-width:760px){
+  .mode-tabs{ grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; }
+  .mode-tab{ padding:10px 12px; min-height:56px; }
+  .mode-tab b{ font-size:14px; }
+  .mode-tab small{ font-size:11px; }
+}
+
+/* ── 2027 v3 정액 Tier 판정기 · 🛠️ 셀프 담기 · MICE 등록 ── */
+body.tier-mode, body.self-mode, body.mice-mode{ padding-bottom:28px; }
+body.tier-mode .col-side, body.tier-mode .bar, body.self-mode .col-side, body.self-mode .bar, body.mice-mode .col-side, body.mice-mode .bar{ display:none !important; }
+body.tier-mode .wrap, body.self-mode .wrap, body.mice-mode .wrap{ grid-template-columns:minmax(0,1fr); }
+body.tier-mode .col-main, body.self-mode .col-main, body.mice-mode .col-main{ max-width:760px; margin:0 auto; width:100%; }
+.tier-sub{ margin:-2px 0 10px; font-size:12.5px; color:var(--muted); line-height:1.5; }
+.tier-sub b{ color:var(--mint-800); }
+.tier-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.seg-opmode{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.seg-visitors{ grid-template-columns:repeat(3, minmax(0,1fr)); margin-top:8px; }
+.tier-inline-note{ font-size:11.5px; font-weight:600; color:var(--muted); line-height:1.4; }
+.tier-final{ background:linear-gradient(155deg, #0D2B24 0%, #10453A 62%, #0E3A30 100%); color:#fff; border-radius:16px; padding:14px 16px; margin:2px 0 10px; }
+.tier-final.pending{ background:#F3F7F5; color:var(--ink); border:1.5px dashed var(--line); }
+.tier-final-label{ font-size:11.5px; font-weight:800; color:#8FE7C4; letter-spacing:0.02em; line-height:1.4; }
+.tier-final.pending .tier-final-label{ color:var(--muted); }
+.tier-final-tierline{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:4px; }
+.tier-final-tier{ font-size:21px; font-weight:800; letter-spacing:-0.02em; line-height:1.25; }
+.tier-final-amt{ font-size:clamp(22px, 6.5vw, 30px); font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-0.025em; margin-top:2px; line-height:1.18; }
+.tier-final.pending .tier-final-amt{ font-size:19px; }
+.tier-final-sub{ font-size:12px; color:#BFD9D0; margin-top:5px; line-height:1.5; }
+.tier-final.pending .tier-final-sub{ color:var(--muted); }
+.basis-badge{ display:inline-flex; align-items:center; font-size:11.5px; font-weight:800; border-radius:999px; padding:4px 10px; background:var(--mint); color:#062B21; white-space:nowrap; }
+.tier-final.pending .basis-badge{ background:var(--line); color:var(--muted); }
+.tier-final.self .basis-badge{ background:var(--amber-bg); color:var(--amber-700); }
+.promo-banner{ margin:0 0 10px; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-700); border-radius:12px; padding:8px 10px; font-size:12px; font-weight:800; line-height:1.5; }
+.tier-calc{ border:1px solid var(--line); border-radius:14px; padding:10px 12px; background:#FBFDFC; }
+.tier-calc-title{ font-size:12px; font-weight:800; color:var(--mint-800); margin:0 0 6px; }
+.tier-side{ border:1.5px solid var(--line); border-radius:12px; padding:8px 10px; background:#fff; margin-bottom:7px; }
+.tier-side.win{ border-color:var(--mint-600); background:var(--mint-bg); }
+.tier-side.off{ background:#F7FAF9; border-style:dashed; }
+.tier-side-head{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.tier-side-chip{ font-size:10.5px; font-weight:800; color:var(--muted); background:var(--line-2); border-radius:999px; padding:2px 8px; white-space:nowrap; }
+.tier-side.win .tier-side-chip{ background:var(--mint-600); color:#fff; }
+.tier-side-tier{ font-size:13.5px; font-weight:800; }
+.tier-side-amt{ margin-left:auto; font-size:13px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.tier-side-desc{ font-size:11.5px; color:var(--muted); line-height:1.5; margin-top:4px; }
+.tier-decision{ font-size:12.5px; font-weight:700; color:var(--ink); line-height:1.5; padding:5px 2px 0; }
+.tier-decision b{ color:var(--mint-800); }
+.self-plans{ display:flex; flex-direction:column; gap:6px; margin-bottom:9px; }
+.self-plan{ display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; border:1.5px solid var(--line); border-radius:12px; padding:8px 10px; background:#fff; }
+.self-plan b{ font-size:11.5px; color:var(--mint-800); letter-spacing:0.02em; }
+.self-price{ font-size:15px; font-weight:800; font-variant-numeric:tabular-nums; }
+.self-plan small{ flex:1 1 100%; font-size:11.5px; color:var(--muted); line-height:1.45; }
+.tier-actions{ margin-top:10px; }
+.tier-rules .rule-list{ display:flex; flex-direction:column; gap:8px; }
+.tier-rules .rule{ display:flex; gap:9px; align-items:flex-start; background:#F3F7F5; border-radius:12px; padding:9px 11px; }
+.tier-rules .rule-num{ flex:0 0 auto; width:22px; height:22px; border-radius:7px; background:var(--mint-700); color:#fff; font-size:12.5px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+.rule-body{ min-width:0; }
+.rule-body b{ display:block; font-size:13px; line-height:1.35; }
+.rule-body p{ margin:2px 0 0; font-size:12px; color:var(--muted); line-height:1.5; }
+.tier-foot{ margin:10px 2px 0; font-size:11.5px; color:var(--muted); line-height:1.5; }
+@media (max-width:420px){
+  .mode-tab{ padding:9px 9px; }
+  .mode-tab b{ font-size:12.5px; }
+  .mode-tab small{ font-size:10px; }
+}
+
+/* ── 🛠️ 셀프 담기 (컴인·컴쇼) ── */
+.presets.cols-3{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+.presets.cols-3 .preset-name{ font-size:13px; }
+.self-step-row{ padding:0 12px 12px 12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.self-exclude{ margin-top:10px; background:var(--amber-bg); border:1px solid var(--amber-line); color:var(--amber-700); border-radius:12px; padding:9px 11px; font-size:12px; line-height:1.55; }
+.self-exclude b{ display:block; font-size:12.5px; margin-bottom:2px; }
+.self-exclude ul{ margin:0; padding-left:16px; }
+.self-exclude li{ margin:1px 0; }
+.self-alim{ margin:8px 0 2px; padding:7px 9px; border:1px dashed var(--amber-line); border-radius:10px; background:var(--amber-bg); color:var(--amber-700); font-size:12.5px; }
+.self-alim .d-amt{ color:var(--amber-700); }
+.self-total .num-total{ margin-bottom:2px; }
+.self-total .num-total .num-value{ font-size:clamp(24px, 7.4vw, 30px); color:var(--dark); line-height:1.15; }
+.self-bundle-pill{ font-size:11px; font-weight:800; border-radius:999px; padding:4px 10px; white-space:nowrap; color:var(--mint-800); background:var(--mint-bg); }
+.self-bundle-pill.off{ color:var(--muted); background:var(--line-2); }
+@media (max-width:520px){ .presets.cols-3{ grid-template-columns:1fr; } }
+
+/* ── 탭 합산 카드 (Tier · 셀프 · MICE 공통) ── */
+.tab-total .num-total{ margin-bottom:4px; }
+.tab-total .num-total .num-value{ font-size:clamp(24px, 7.2vw, 30px); color:var(--dark); line-height:1.15; }
+.tab-total .num-total .num-value.range{ font-size:clamp(17px, 5.2vw, 24px); white-space:normal; line-height:1.22; text-align:right; }
+.tab-total .d-row{ font-size:13px; padding:4px 0; border-bottom:1px dashed var(--line-2); }
+.tab-total .d-row:last-of-type{ border-bottom:0; }
+.tab-total .sum-actions{ margin-top:10px; }
+.tab-total .hint{ margin:6px 0 0; }
+.tab-rows{ margin-top:6px; }
+.xopt-days-note{ font-size:12px; font-weight:700; color:var(--mint-800); }
+.opt-list + .field{ margin-top:10px; }
+.opt-in-note{ margin:8px 0 0; font-size:11.5px; color:var(--muted); line-height:1.45; }
+
+/* ── MICE 등록 탭 ── */
+.presets.cols-4{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.seg-mode{ grid-template-columns:repeat(6, minmax(0,1fr)); }
+.seg-mode .seg-btn{ grid-column:span 2; }
+.seg-mode .seg-btn.wide{ grid-column:span 3; }
+.seg-kiosk{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.days-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.days-note{ font-size:11.5px; color:var(--muted); line-height:1.4; }
+.grp-sub{ font-size:12px; font-weight:800; color:var(--mint-800); white-space:nowrap; font-variant-numeric:tabular-nums; }
+.item-list{ display:flex; flex-direction:column; gap:8px; }
+.ic{
+  border:1.5px solid var(--line); border-radius:14px; background:#fff;
+  padding:11px 12px 10px; display:flex; flex-direction:column; gap:6px;
+}
+.ic.zero{ background:#FAFCFB; }
+.ic.zero .ic-amt{ color:var(--muted); }
+.ic-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+.ic-title{ display:flex; flex-wrap:wrap; align-items:center; gap:5px; min-width:0; }
+.ic-name{ font-size:14.5px; font-weight:800; line-height:1.3; }
+.ic-amt{ font-size:15.5px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.ic-desc{ font-size:12px; color:var(--muted); line-height:1.4; }
+.ic-unitrow{
+  display:flex; flex-wrap:wrap; align-items:center; gap:5px 7px;
+  background:#F3F9F6; border:1px solid #D6EBE0; border-radius:10px; padding:6px 8px;
+}
+.ic-ulabel{ font-size:11px; font-weight:800; color:var(--mint-800); }
+.ic-unit{ font-size:13px; font-weight:800; font-variant-numeric:tabular-nums; }
+.ic-cur{ font-size:11.5px; color:var(--muted); }
+.chip{ font-size:10.5px; font-weight:800; border-radius:999px; padding:2px 7px; white-space:nowrap; background:#EEF3F1; color:var(--muted); }
+.chip.up{ background:var(--mint-bg); color:var(--mint-800); }
+.chip.down{ background:var(--amber-bg); color:var(--amber-700); }
+.chip.same{ background:#EEF3F1; color:var(--muted); }
+.ic-ctrl{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.ic-uname{ font-size:12px; font-weight:700; color:var(--muted); }
+.ic-qmeta{ font-size:11.5px; color:var(--muted); font-weight:600; }
+.ic-rec{ font-size:11.5px; color:var(--muted); line-height:1.4; }
+.unit-input{
+  width:106px; height:34px; border:1.5px solid var(--mint-600); border-radius:9px;
+  padding:0 8px; font-size:14px; font-weight:800; text-align:right;
+  font-variant-numeric:tabular-nums; color:var(--ink); background:#fff;
+}
+.pay-wrap{ display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:700; color:var(--muted); }
+.pay-input{
+  width:150px; height:42px; border:1.5px solid var(--line); border-radius:10px;
+  padding:0 10px; font-size:15px; font-weight:800; text-align:right;
+  font-variant-numeric:tabular-nums; color:var(--ink); background:#fff;
+}
+.tag-value{ color:var(--mint-800); background:var(--mint-bg); border:1px solid #B7E4CF; }
+.tag-bait{ color:var(--amber-700); background:var(--amber-bg); border:1px solid var(--amber-line); }
+.tag-keep{ color:var(--muted); background:#EEF3F1; border:1px solid var(--line); }
+.mice-diff .num-value{ white-space:normal; font-size:15px; }
+.mice-diff .num-value.up{ color:var(--mint-700); }
+.mice-diff .num-value.down{ color:var(--amber-700); }
+.mice-diff .num-value.zero{ color:var(--muted); font-weight:700; }
+.d-amt.up{ color:var(--mint-700); }
+.d-amt.down{ color:var(--amber-700); }
+@media (min-width:700px){
+  .seg-mode{ grid-template-columns:repeat(5, minmax(0,1fr)); }
+  .seg-mode .seg-btn, .seg-mode .seg-btn.wide{ grid-column:span 1; }
+  .presets.cols-4{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+}
+
 /* ── 피클 전용 버튼 ── */
 .pickle-row{ display:flex; justify-content:center; padding:2px 0 6px; }
 .pickle-link{
@@ -319,6 +483,9 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
 .modal-close{ margin-top:10px; width:100%; min-height:48px; border-radius:12px; border:0; background:var(--mint-700); color:#fff; font-weight:800; font-size:15px; cursor:pointer; }
 
 /* ── 태블릿: 읽기 좋은 폭 ── */
+@media (min-width:700px){
+  .seg-scale{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+}
 @media (min-width:700px) and (max-width:999px){
   .wrap{ max-width:720px; }
   .bar-inner{ max-width:720px; }
@@ -353,15 +520,23 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
   <div class="hero-inner">
     <div class="hero-top">
       <span class="hero-brand"><i></i>COMMIN 2027</span>
-      <span class="hero-ver">표준 견적 v2.1</span>
+      <span class="hero-ver">표준 견적 v2.1 · v3 Tier · 셀프 담기 · MICE 등록</span>
     </div>
     <h1>컴인 2027 견적 계산기</h1>
-    <p>행사 성격을 고르고 항목만 누르면 3초 만에 견적 완료 · 소형(5천 명 이하) · 3일 기준 단가 · VAT 별도</p>
+    <p>행사 성격을 고르고 항목만 누르면 3초 만에 견적 완료 · 소형(5천 명 이하) · 3일 기준 단가 · VAT 별도 · 2027 v3 Tier 판정기 · 🛠️ 셀프 담기(컴인·컴쇼) · 🏛️ MICE 등록 — 4개 탭 모두 키오스크 등 공통 옵션 포함</p>
   </div>
 </header>
 
+<nav class="mode-tabs" id="modeTabs" role="tablist" aria-label="계산기 모드">
+  <button type="button" class="mode-tab active" role="tab" aria-selected="true" id="tabQuote" data-mode="quote"><b>🧮 표준 견적</b><small>v2.1 · 항목별 단가 계산</small></button>
+  <button type="button" class="mode-tab" role="tab" aria-selected="false" id="tabTier" data-mode="tier"><b>📊 Tier 판정기</b><small>2027 v3 정액 · 옵션 포함</small></button>
+  <button type="button" class="mode-tab" role="tab" aria-selected="false" id="tabSelf" data-mode="self"><b>🛠️ 셀프 담기 (컴인·컴쇼)</b><small>SELF 0 · 99 · 187 · 198만</small></button>
+  <button type="button" class="mode-tab" role="tab" aria-selected="false" id="tabMice" data-mode="mice"><b>🏛️ MICE 등록</b><small>마이스 등록 · 권장가 비교</small></button>
+</nav>
+
 <main class="wrap">
   <div class="col-main">
+    <div id="quotePanel">
 
     <section class="card setup" aria-labelledby="setupTitle">
       <div class="card-head">
@@ -445,9 +620,314 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
       <div id="optList" class="opt-list"></div>
     </section>
 
-    <p class="foot-note">결제단말기 · 프린터, 맞춤형 UI/UX · 외부 연동 커스텀은 별도 협의입니다. 참고가·별도 협의 항목은 최종 협의에 따라 조정됩니다.</p>
+    <p class="foot-note">결제단말기 · 프린터, 미디어타워 제어시스템, 맞춤형 UI/UX · 외부 연동 커스텀은 별도 협의입니다. 미디어타워용 미니PC는 1대 10만 원 별도입니다. 난수 QR 밴드 80원/매는 대량 기준 참고가(수량별 별도 협의)입니다. 참고가·별도 협의 항목은 최종 협의에 따라 조정됩니다.</p>
 
 
+    </div><!-- /quotePanel -->
+
+    <div id="tierPanel" class="hidden" role="tabpanel" aria-labelledby="tabTier">
+      <section class="card tier-input" aria-labelledby="tierInputTitle">
+        <div class="card-head">
+          <div class="card-head-title"><span class="t-emoji" aria-hidden="true">📊</span><h2 id="tierInputTitle">2027 v3 정액 Tier 판정기</h2></div>
+          <span class="pill">하한 800만 ~ 상한 2,000만</span>
+        </div>
+        <p class="tier-sub">공고 예산 3%와 예상 방문객 수 구간 중 <b>더 큰 쪽(Max 룰)</b>으로 Tier 1~3를 판정합니다 · VAT 포함 기준 · 공급가 병기</p>
+
+        <div class="field">
+          <div class="field-label">① 운영 방식</div>
+          <div class="seg seg-opmode" id="opModeSeg" role="radiogroup" aria-label="운영 방식">
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-opmode="pro"><b>컴인 전담 구축</b><small>Tier 1~3 정액 · 운영 책임</small></button>
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-opmode="self"><b>주최자 직접 운영</b><small>셀프서비스 0/99/198만 추천</small></button>
+          </div>
+          <p class="hint" id="opModeHint"></p>
+        </div>
+
+        <div class="field">
+          <div class="field-label">② 공공 공고 예산 <span class="field-note">0 = 비공개/민간</span></div>
+          <div class="tier-row">
+            <div class="pay-input-wrap">
+              <input id="budgetInput" type="number" inputmode="decimal" min="0" max="20" step="0.1" aria-label="공공 공고 예산 (억 원)">
+              <span>억 원</span>
+            </div>
+            <span class="tier-inline-note">0 = 비공개/민간 → 방문객 기준만 적용</span>
+          </div>
+          <input id="budgetRange" type="range" min="0" max="200" step="1" aria-label="공공 공고 예산 슬라이더 (0.1억 단위)">
+          <p class="hint" id="budgetHint"></p>
+        </div>
+
+        <div class="field">
+          <div class="field-label">③ 예상 방문객 수 <span class="field-note">명 입력 또는 구간 버튼</span></div>
+          <div class="tier-row">
+            <div class="pay-input-wrap">
+              <input id="visitorInput" type="number" inputmode="numeric" min="0" max="10000000" step="100" aria-label="예상 방문객 수 (명)">
+              <span>명</span>
+            </div>
+          </div>
+          <div class="seg seg-visitors" id="visitorSeg" role="radiogroup" aria-label="예상 방문객 구간">
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-visitor="5000"><b>~5천 명</b><small>Tier 1</small></button>
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-visitor="15000"><b>5천~3만 명</b><small>Tier 2</small></button>
+            <button type="button" class="seg-btn" role="radio" aria-checked="false" data-visitor="30000"><b>3만 명+</b><small>Tier 3</small></button>
+          </div>
+          <p class="hint" id="visitorHint"></p>
+        </div>
+
+      </section>
+
+      <section class="card tier-result" aria-labelledby="tierResultTitle">
+        <div class="card-head">
+          <div class="card-head-title"><span class="t-emoji" aria-hidden="true">🎯</span><h2 id="tierResultTitle">판정 결과</h2></div>
+          <span class="pill" id="tierBasisPill">—</span>
+        </div>
+        <div class="tier-final" id="tierFinal">
+          <div class="tier-final-label" id="tierFinalLabel">최종 적용 구간</div>
+          <div class="tier-final-tierline"><span class="tier-final-tier" id="tierFinalTier">—</span><span class="basis-badge" id="tierBasisBadge">—</span></div>
+          <div class="tier-final-amt" id="tierFinalAmt">—</div>
+          <div class="tier-final-sub" id="tierFinalSub">—</div>
+        </div>
+        <div class="tier-calc" id="tierBreakdown"></div>
+        <div class="sum-actions tier-actions">
+          <button type="button" class="btn-detail" data-action="tier-reset">초기화</button>
+          <button type="button" class="btn-copy" data-action="tier-copy">판정 요약 복사</button>
+        </div>
+      </section>
+
+      <section class="card tier-opt-extra" aria-labelledby="tierOptTitle">
+        <div class="card-head">
+          <div class="card-head-title"><span class="t-emoji" aria-hidden="true">⚙️</span><h2 id="tierOptTitle">옵션 추가 (Tier 정액 외)</h2></div>
+          <span class="pill">장비 · 소모품 · 인력 · 실비</span>
+        </div>
+        <p class="tier-sub">표준 견적과 같은 공통 옵션입니다 · 옵션 금액은 <b>공급가(VAT 별도)</b> · 현장 인력(운영 PM·기술 지원·안내 스태프)은 아래 옵션 기준 일수가 곱해집니다 · 규모 계수 ×1 고정</p>
+        <div class="field">
+          <div class="field-label">옵션 기준 행사 일수 <span class="field-note">현장 인력 1인·1일 단가에 곱</span></div>
+          <div class="tier-row">
+            <div class="stepper">
+              <button type="button" data-tierdays="-1" aria-label="옵션 일수 줄이기">−</button>
+              <span class="qty" id="tierOptDaysVal">3일</span>
+              <button type="button" data-tierdays="1" aria-label="옵션 일수 늘리기">+</button>
+            </div>
+            <span class="tier-inline-note" id="tierOptDaysHint">3일 기준</span>
+          </div>
+        </div>
+        <div id="tierOptList" class="opt-list"></div>
+        <div class="field">
+          <div class="field-label">알림톡 예상 건수 <span class="field-note">7원/건 · 실비 별도 정산 (합계 미포함)</span></div>
+          <div class="tier-row">
+            <div class="stepper">
+              <button type="button" data-xalimstep="-100" data-xalimgroup="tier" aria-label="알림톡 건수 줄이기">−</button>
+              <input class="qty-input wide" id="tierAlimtalkInput" type="number" inputmode="numeric" min="0" max="99999" step="100" data-xaliminput="tier" aria-label="알림톡 예상 건수">
+              <button type="button" data-xalimstep="100" data-xalimgroup="tier" aria-label="알림톡 건수 늘리기">+</button>
+            </div>
+            <span class="tier-inline-note" id="tierAlimHint">0건 · 실비 0원 (7원/건 · VAT 별도)</span>
+          </div>
+        </div>
+        <p class="opt-in-note">결제단말기 · 프린터, 미디어타워 제어시스템, 맞춤형 UI/UX · 외부 연동 커스텀은 별도 협의입니다. 미디어타워용 미니PC는 1대 10만 원 별도 · 난수 QR 밴드 80원/매는 대량 기준 참고가(수량별 별도 협의)입니다.</p>
+      </section>
+
+      <section class="card tab-total" id="tierTotalCard" aria-labelledby="tierTotalTitle">
+        <div class="card-head">
+          <div class="card-head-title"><span class="t-emoji" aria-hidden="true">🧾</span><h2 id="tierTotalTitle">합계 — Tier 정액 + 옵션</h2></div>
+          <span class="pill" id="tierTotalPill">—</span>
+        </div>
+        <div class="sum-nums">
+          <div class="num num-total"><span class="num-label">총 합계 (VAT 포함)</span><span class="num-value" id="tierSumTotal">—</span></div>
+        </div>
+        <div class="tab-rows">
+          <div class="d-row"><span>SW · Tier 정액 (VAT 포함)</span><span class="d-amt" id="tierSumSw">—</span></div>
+          <div class="d-row"><span>옵션 (장비 · 소모품 · 인력 · 공급가)</span><span class="d-amt" id="tierSumOpt">0원</span></div>
+          <div class="d-row"><span>알림톡 실비 (별도 정산 · 합계 미포함)</span><span class="d-amt amber" id="tierSumAlim">0원</span></div>
+          <div class="d-sep"></div>
+          <div class="d-row"><span>공급가액 (VAT 별도)</span><span class="d-amt" id="tierSumSupply">—</span></div>
+          <div class="d-row"><span>부가세 (VAT 10%)</span><span class="d-amt" id="tierSumVat">—</span></div>
+        </div>
+        <p class="hint" id="tierTotalNote"></p>
+        <div class="sum-actions">
+          <button type="button" class="btn-detail" data-action="tier-reset">초기화</button>
+          <button type="button" class="btn-copy" data-action="tier-copy">견적 요약 복사</button>
+        </div>
+      </section>
+
+      <section class="card tier-rules" aria-labelledby="tierRulesTitle">
+        <div class="card-head">
+          <div class="card-head-title"><span class="t-emoji" aria-hidden="true">📌</span><h2 id="tierRulesTitle">핵심 운영 규칙</h2></div>
+        </div>
+        <div class="rule-list">
+          <div class="rule"><span class="rule-num">1</span><div class="rule-body"><b>더 큰 쪽 기준 (Max 룰)</b><p>공공 입찰이 쪼개져 공고 금액이 작더라도 전체 사업비(공고 예산) 3%와 예상 방문객 수 구간 중 더 큰 쪽을 적용합니다. (예: 공고 1.8억 + 방문객 3만 명+ → Tier 3)</p></div></div>
+          <div class="rule"><span class="rule-num">2</span><div class="rule-body"><b>셀프서비스 경계</b><p>방문객 수가 아니라 주최자 직접 세팅·운영(셀프 0/99/198만) vs 컴인 전담 구축·책임(Tier 1 800만+)으로 분리합니다.</p></div></div>
+        </div>
+        <p class="tier-foot">※ 공식 하한 800만 ~ 상한 2,000만 원(VAT 포함) · 공급가 병기 · 키오스크·발권· 장비·인력·미디어타워·난수 QR 밴드·다국어 AI·서버 이중화·특화 개발·PG/알림톡 실비는 위 옵션 또는 별도 견적으로 산정합니다.</p>
+      </section>
+    </div>
+
+    <div id="selfPanel" class="hidden" role="tabpanel" aria-labelledby="tabSelf">
+      <section class="card self-setup" aria-labelledby="selfSetupTitle">
+        <div class="card-head">
+          <div class="card-head-title"><span class="t-emoji" aria-hidden="true">🛠️</span><h2 id="selfSetupTitle">셀프 담기 (컴인·컴쇼)</h2></div>
+          <button type="button" class="ghost-btn" id="btnSelfReset">초기화</button>
+        </div>
+        <p class="tier-sub">소형 5천 명 이하 · 3일 · 템플릿 · <b>주최자 직접 세팅·운영</b> — 담은 만큼만 결제합니다. 기능 단가는 <b>공급가(VAT 별도)</b>, 빠른 프리셋의 금액은 <b>VAT 포함 총액</b> 기준입니다.</p>
+        <div class="field">
+          <div class="field-label">빠른 프리셋 <span class="field-note">VAT 포함 총액 기준</span></div>
+          <div class="presets cols-3" id="selfPresets"></div>
+        </div>
+      </section>
+
+      <section class="card self-free" aria-labelledby="selfFreeTitle">
+        <div class="card-head">
+          <div class="card-head-title"><span class="t-emoji" aria-hidden="true">🎁</span><h2 id="selfFreeTitle">FREE (0원 · 자동 포함)</h2></div>
+          <span class="pill pill-free">0원 고정</span>
+        </div>
+        <div id="selfFreeList"></div>
+      </section>
+
+      <section class="card self-commin" aria-labelledby="selfComminTitle">
+        <div class="card-head">
+          <div class="card-head-title"><span class="t-emoji" aria-hidden="true">🏛️</span><h2 id="selfComminTitle">컴인(COMMIN) 운영 6종</h2></div>
+          <span class="pill">공급가 · VAT 별도</span>
+        </div>
+        <div id="selfComminList" class="item-list"></div>
+      </section>
+
+      <section class="card self-comshow" aria-labelledby="selfComshowTitle">
+        <div class="card-head">
+          <div class="card-head-title"><span class="t-emoji" aria-hidden="true">🎤</span><h2 id="selfComshowTitle">컴쇼(COMSHOW) 무대·참여 3종</h2></div>
+          <span class="pill">공급가 · VAT 별도</span>
+        </div>
+        <div class="combo-banner" id="selfBundleBanner"></div>
+        <div id="selfComshowList" class="item-list"></div>
+      </section>
+
+      <section class="card self-etc" aria-labelledby="selfEtcTitle">
+        <div class="card-head">
+          <div class="card-head-title"><span class="t-emoji" aria-hidden="true">📨</span><h2 id="selfEtcTitle">알림톡 실비 · 셀프 제외 안내</h2></div>
+        </div>
+        <div class="field">
+          <div class="field-label">알림톡·문자 예상 건수 <span class="field-note">7원/건 · 실비 별도 정산 (합계 미포함)</span></div>
+          <div class="tier-row">
+            <div class="stepper">
+              <button type="button" data-selfstep="-100" data-selfkey="alimtalk" aria-label="알림톡 건수 줄이기">−</button>
+              <input class="qty-input wide" id="selfAlimtalkInput" type="number" inputmode="numeric" min="0" max="99999" step="100" data-selfinput="alimtalk" aria-label="알림톡 예상 건수">
+              <button type="button" data-selfstep="100" data-selfkey="alimtalk" aria-label="알림톡 건수 늘리기">+</button>
+            </div>
+            <span class="tier-inline-note" id="selfAlimtalkHint">0건 · 예상 실비 0원 (7원/건 · VAT 별도)</span>
+          </div>
+        </div>
+        <div class="self-exclude" id="selfExclude">
+          <b>셀프 제외 (전문 영업형 전용)</b>
+          <ul>
+            <li><b>주문·결제(PG)</b> — 정산·환불·장애 리스크 → 전문 영업형(Tier 1 800만~) 전용</li>
+            <li><b>사전 온라인 모임·커뮤니티</b> — 관리 CS·소형 수요 낮음 → 전문 영업형(Tier 1 800만~) 전용</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card self-opt" aria-labelledby="selfOptTitle">
+        <div class="card-head">
+          <div class="card-head-title"><span class="t-emoji" aria-hidden="true">⚙️</span><h2 id="selfOptTitle">옵션 추가 (하드웨어 · 소모품 · 인력)</h2></div>
+          <span class="pill">장비 · 소모품 · 인력</span>
+        </div>
+        <p class="tier-sub">셀프 담기 SW에 아래 공통 옵션을 더해 총 견적을 계산합니다 · 옵션 금액은 <b>공급가(VAT 별도)</b> · 현장 인력은 행사 일수(기본 3일 + 기간 연장)가 곱해집니다 · <span class="xopt-days-note" id="selfOptDaysHint">3일 기준</span></p>
+        <div id="selfOptList" class="opt-list"></div>
+        <p class="opt-in-note">키오스크는 발권·접수용 장비 추가, 미디어타워용 미니PC는 미디어타워 제어시스템 이용 시 1대 10만 원, 난수 QR 밴드는 대량 기준 참고 80원/매(수량별 별도 협의)입니다. 결제단말기·프린터·맞춤형 커스텀은 별도 협의입니다.</p>
+      </section>
+
+      <section class="card self-total" aria-labelledby="selfTotalTitle">
+        <div class="card-head">
+          <div class="card-head-title"><span class="t-emoji" aria-hidden="true">🧾</span><h2 id="selfTotalTitle">합계</h2></div>
+          <span class="self-bundle-pill off" id="selfBundlePill">묶음팩 0/3</span>
+        </div>
+        <div class="sum-nums">
+          <div class="num num-total"><span class="num-label">총액 (VAT 포함)</span><span class="num-value" id="selfTotal">0원</span></div>
+          <div class="num-pair">
+            <div class="num num-sub"><span class="num-label">공급가액 (VAT 별도)</span><span class="num-value" id="selfSupply">0원</span></div>
+            <div class="num num-sub"><span class="num-label">부가세 (10%)</span><span class="num-value" id="selfVat">0원</span></div>
+          </div>
+        </div>
+        <div class="tab-rows">
+          <div class="d-row"><span>SW (컴인·컴쇼 선택 · 공급가)</span><span class="d-amt" id="selfSwAmt">0원</span></div>
+          <div class="d-row"><span>옵션 (장비 · 소모품 · 인력 · 공급가)</span><span class="d-amt" id="selfOptAmt">0원</span></div>
+          <div class="d-row self-alim"><span>알림톡 실비 (별도 정산 · VAT 별도)</span><span class="d-amt" id="selfAlimtalkAmt">0원</span></div>
+        </div>
+        <div class="sum-actions">
+          <button type="button" class="btn-detail" data-action="self-reset">초기화</button>
+          <button type="button" class="btn-copy" data-action="self-copy">견적 요약 복사</button>
+        </div>
+      </section>
+    </div>
+
+    <div id="micePanel" class="hidden" role="tabpanel" aria-labelledby="tabMice">
+      <section class="card mice-setup" aria-labelledby="miceSetupTitle">
+        <div class="card-head">
+          <div class="card-head-title"><span class="t-emoji" aria-hidden="true">🏛️</span><h2 id="miceSetupTitle">MICE 등록 시스템</h2></div>
+          <button type="button" class="ghost-btn" id="btnMiceReset">초기화</button>
+        </div>
+        <p class="tier-sub">사전등록 SW · 현장 발권 · 명찰 · 인력을 고르면 <b>권장가</b>와 <b>컴인 현재가</b> 차액을 바로 비교합니다 · 2026-12-29 단가 기준 · VAT 별도 · 500명 1일 하한 3,020,500 → 4,385,500원 / 1,500명 2일 상한 7,381,500 → 10,231,500원</p>
+        <div class="field">
+          <div class="field-label">빠른 프리셋 <span class="field-note">누르면 단가 모드 · 행사 일수 · 수량이 한 번에 세팅</span></div>
+          <div class="presets cols-4" id="micePresets"></div>
+        </div>
+        <div class="field">
+          <div class="field-label">단가 모드 <span class="field-note">권장가(하한·중간·상한) / 컴인 현재가 / 직접입력</span></div>
+          <div class="seg seg-mode" id="miceModeSeg" role="radiogroup" aria-label="단가 모드"></div>
+          <p class="hint" id="miceModeHint"></p>
+        </div>
+        <div class="field">
+          <div class="field-label">행사 일수 <span class="field-note">현장 STAFF 인원·공통 옵션 인력에 곱해집니다 (1인·1일 단가)</span></div>
+          <div class="days-row">
+            <div class="stepper">
+              <button type="button" id="miceDaysMinus" aria-label="일수 줄이기">−</button>
+              <span class="qty" id="miceDaysVal">1일</span>
+              <button type="button" id="miceDaysPlus" aria-label="일수 늘리기">+</button>
+            </div>
+            <span class="days-note" id="miceDaysHint"></span>
+          </div>
+        </div>
+        <div class="field" id="miceKioskTypeField">
+          <div class="field-label">키오스크 현재가 기준 장비 <span class="field-note">컴인 현재가 모드 · 현재가 비교에 적용</span></div>
+          <div class="seg seg-kiosk" id="miceKioskSeg" role="radiogroup" aria-label="키오스크 현재가 기준 장비"></div>
+          <p class="hint" id="miceKioskHint"></p>
+        </div>
+      </section>
+
+      <div id="miceItemSections" class="panel"></div>
+
+      <section class="card mice-opt" aria-labelledby="miceOptTitle">
+        <div class="card-head">
+          <div class="card-head-title"><span class="t-emoji" aria-hidden="true">⚙️</span><h2 id="miceOptTitle">컴인 공통 옵션 (추가)</h2></div>
+          <span class="pill">장비 · 소모품 · 인력</span>
+        </div>
+        <p class="tier-sub">MICE 등록 기본 견적에 아래 컴인 공통 옵션을 더해 합산합니다 · 옵션 금액은 <b>공급가(VAT 별도)</b> · 현장 인력은 행사 일수가 곱해집니다 · <span class="xopt-days-note" id="miceOptDaysHint">1일 기준</span></p>
+        <div id="miceOptList" class="opt-list"></div>
+        <p class="opt-in-note">AI 개인화 명찰은 위 명찰 소모품 항목, 통역·번역은 단가표에 없어 별도 협의입니다. NFC/LED 손목밴드는 표준 단가표에 단가가 없어 별도 협의(난수 QR 밴드는 대량 기준 참고 80원/매)입니다.</p>
+      </section>
+
+      <section class="card tab-total" id="miceTotalCard" aria-labelledby="miceTotalTitle">
+        <div class="card-head">
+          <div class="card-head-title"><span class="t-emoji" aria-hidden="true">🧾</span><h2 id="miceTotalTitle">합계 — MICE 등록 + 추가 옵션</h2></div>
+          <span class="pill" id="miceTotalPill">—</span>
+        </div>
+        <div class="sum-badge" id="miceBadge"><span aria-hidden="true">💡</span><span id="miceBadgeText"></span></div>
+        <div class="sum-nums">
+          <div class="num num-total"><span class="num-label">총 합계 (VAT 포함)</span><span class="num-value" id="miceSumTotal">0원</span></div>
+        </div>
+        <div class="tab-rows">
+          <div class="d-row"><span>SW · MICE 등록 기본 견적 (공급가)</span><span class="d-amt" id="miceSumBase">0원</span></div>
+          <div class="d-row"><span>옵션 (장비 · 소모품 · 인력 · 공급가)</span><span class="d-amt" id="miceSumOpt">0원</span></div>
+          <div class="d-row"><span>알림톡 실비 (MICE 견적 포함 · 7원/건)</span><span class="d-amt" id="miceSumAlim">0원</span></div>
+          <div class="d-row"><span>PG 수수료 (별도 정산 · 고객 결제액 기준)</span><span class="d-amt amber" id="miceSumPg">0원</span></div>
+          <div class="d-sep"></div>
+          <div class="d-row"><span>공급가액 (VAT 별도)</span><span class="d-amt" id="miceSumSupply">0원</span></div>
+          <div class="d-row"><span>부가세 (VAT 10%)</span><span class="d-amt" id="miceSumVat">0원</span></div>
+          <div class="d-row"><span>컴인 현재가 (같은 조건 · 공급가)</span><span class="d-amt" id="miceSumCur">0원</span></div>
+          <div class="d-row"><span>권장가 − 현재가 (공급가)</span><span class="d-amt" id="miceSumDiff">0원</span></div>
+        </div>
+        <div class="sum-actions">
+          <button type="button" class="btn-detail" data-action="mice-reset">초기화</button>
+          <button type="button" class="btn-copy" data-action="mice-copy">견적서 텍스트 복사</button>
+        </div>
+      </section>
+
+      <p class="foot-note">모든 단가는 VAT 별도 · 원 단위입니다. 부가세는 공급가의 10%를 원 단위로 반올림(ROUND)하며, PG 수수료는 고객 결제액에서 별도 차감·정산되어 공급가에 포함하지 않습니다. 권장가는 2026-12-29 단가 비교·협의 기준이며 실제 견적 적용 전 최종 확인이 필요합니다.</p>
+    </div>
   </div>
 
   <aside class="col-side" aria-label="실시간 견적 요약">
@@ -478,7 +958,8 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
   var SCALES = {
     small: { key: 'small', label: '소형', sub: '~5천 명', factor: 1.0 },
     mid:   { key: 'mid',   label: '중형', sub: '5천~3만 명', factor: 2.0 },
-    large: { key: 'large', label: '대형', sub: '3만 명+', factor: 3.0 }
+    large: { key: 'large', label: '대형', sub: '3만 명+', factor: 3.0 },
+    xl:    { key: 'xl',    label: '초대형', sub: '10만 명+ · 다구역/장기/무중단', factor: 4.0 }
   };
 
   var BASIC_ITEMS = [
@@ -494,9 +975,9 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
   var CORE_DEFS = [
     { key: 'waiting', name: '체험 · 웨이팅', desc: '스탭앱 · 기본 5부스 · 추가 부스당 10만 원', price: 1000000, crit: 'period', scale: true, booths: true },
     { key: 'order', name: '푸드 주문 · 결제', desc: '모바일·키오스크 주문 · 결제 · 통합정산 · 기본 5부스', price: 2000000, crit: 'period', scale: true, booths: true, pg: true },
-    { key: 'stamp', name: '스탬프투어', desc: '키오스크 · GPS · 스탭앱 — 라이트(비인증 6곳) 또는 프로(인증 · 중복차단 · 리워드 · 통계)', crit: 'period', scale: true,
+    { key: 'stamp', name: '스탬프투어', desc: '키오스크 · GPS · 스탭앱 — 라이트(기본형 6곳) 또는 프로(인증 · 중복차단 · 리워드 · 통계)', crit: 'period', scale: true,
       tiers: {
-        light: { label: '라이트', price: 1200000, desc: '비인증 · 6곳' },
+        light: { label: '라이트', price: 1200000, desc: '기본형 · 6곳' },
         pro:   { label: '프로', price: 2400000, desc: '인증 · 중복차단 · 리워드 · 통계' }
       } },
     { key: 'wallet', name: '스마트 지갑 (포인트제)', desc: '포인트 · 쿠폰 · 체크인룰렛', price: 1000000, crit: 'period', scale: true },
@@ -512,7 +993,7 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
     { key: 'lang', name: '다국어 안내', desc: '기본 2개 언어 · 추가 언어 협의', price: 500000, crit: 'period', scale: true },
     { key: 'ai_prem', name: 'AI 에이전트 (프리미엄)', desc: '기본 제공 라이트에서 프리미엄 업그레이드', price: 1500000, crit: 'period', scale: true },
     { key: 'report_prem', name: 'AI 종합보고서 (프리미엄)', desc: '기본 제공 라이트에서 프리미엄 업그레이드', price: 800000, crit: 'period', scale: true },
-    { key: 'mediatower', name: '미디어타워 제어시스템', desc: '행사장 콘텐츠·안내 실시간 제어 · 하드웨어 임대 별도 협의', price: null, crit: 'none', scale: false },
+    { key: 'mediatower', name: '미디어타워 제어시스템', desc: '행사장 콘텐츠·안내 실시간 제어 · 하드웨어 임대 별도 협의 · 미니PC 10만 원 별도(옵션)', price: null, crit: 'none', scale: false },
     { key: 'control', name: '종합 상황실 세팅', desc: '실시간 통계 대시보드 또는 AI 안전관제 CCTV 번들(8대 · 상주 2명 · 2일) — CCTV 번들은 규모 계수 ×1 고정', price: null, crit: 'none', scale: false,
       options: {
         stat: { label: '실시간 통계', desc: '실시간 통계 관제 대시보드', price: 1500000, crit: 'period', scale: true },
@@ -525,12 +1006,13 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
     { key: 'kiosk_mini', name: '미니키오스크', desc: '150,000원 / 대 · 1대·3일 기준', price: 150000, unit: '대', step: 1 },
     { key: 'kiosk_stand', name: '스탠드 키오스크', desc: '300,000원 / 대 · 1대·3일 기준', price: 300000, unit: '대', step: 1 },
     { key: 'pos', name: 'POS / 주문접수 태블릿', desc: '80,000원 / 대 · 1대·3일 기준', price: 80000, unit: '대', step: 1 },
+    { key: 'mediatower_pc', name: '미디어타워용 미니PC', desc: '100,000원 / 대 · 미디어타워 제어시스템 이용 시', price: 100000, unit: '대', step: 1 },
     { key: 'pm', name: '운영 PM', desc: '400,000원 / 인·일 · 행사 일수 자동 곱', price: 400000, unit: '인', step: 1, perDay: true },
     { key: 'tech', name: '기술 지원', desc: '300,000원 / 인·일 · 행사 일수 자동 곱', price: 300000, unit: '인', step: 1, perDay: true },
     { key: 'staff', name: '안내 스태프', desc: '180,000원 / 인·일 · 행사 일수 자동 곱', price: 180000, unit: '인', step: 1, perDay: true },
     { key: 'travel', name: '설치 · 운송 · 지방 출장', desc: '400,000원 / 식 · 거리 별도 협의', price: 400000, unit: '식', step: 1 },
     { key: 'alimtalk', name: '알림톡 발송 예상 건수', desc: '7원 / 건 · B안 선택 시 자동 0원', price: 7, unit: '건', step: 100 },
-    { key: 'band', name: '난수 QR 밴드', desc: '참고 350원 / 매 · 수량별 별도 협의', price: 350, unit: '매', step: 50, ref: '참고가' }
+    { key: 'band', name: '난수 QR 밴드', desc: '대량 기준 참고 80원 / 매 · 수량별 별도 협의', price: 80, unit: '매', step: 50, ref: '참고가' }
   ];
 
   var PRESETS = [
@@ -571,7 +1053,6 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
 
   function defaultState() {
     return {
-      preset: '',
       scale: 'small', days: 3,
       waiting: false, waitingBooths: BASE_BOOTHS,
       order: false, orderBooths: BASE_BOOTHS,
@@ -579,7 +1060,7 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
       wallet: false, treasure: false, comshow: false, mice: false,
       parking: false, premeet: false, prereserve: false, lang: false,
       ai_prem: false, report_prem: false, mediatower: false, control: 'none', vending: false,
-      kiosk_mini: 0, kiosk_stand: 0, pos: 0, pm: 0, tech: 0, staff: 0, travel: 0, alimtalk: 0, band: 0,
+      kiosk_mini: 0, kiosk_stand: 0, pos: 0, mediatower_pc: 0, pm: 0, tech: 0, staff: 0, travel: 0, alimtalk: 0, band: 0,
       pg: 'A', payAmount: 30000000
     };
   }
@@ -761,7 +1242,6 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
     if (!p) return cloneState(state);
     var s = cloneState(state);
     resetSelections(s);
-    s.preset = p.id;
     s.scale = p.scale;
     s.days = 3;
     for (var k = 0; k < OPT_DEFS.length; k++) s[OPT_DEFS[k].key] = 0;
@@ -867,26 +1347,950 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
     return out.join('\n');
   }
 
+  /* ══════════════ 2027 v3 정액 Tier 판정 (하한 800만 ~ 상한 2,000만 원 · VAT 포함) ══════════════ */
+  var TIER = {
+    RATE: 0.03,
+    FLOOR: 8000000,
+    CAP: 20000000,
+    BUDGET_T1_MAX: 200000000,      // 2억 미만 → Tier 1
+    BUDGET_T2_MAX: 500000000,      // 2억~5억 → Tier 2
+    VISITOR_T1_MAX: 5000,          // 5천 명 이하 → Tier 1
+    VISITOR_T3_MIN: 30000,         // 3만 명 이상 → Tier 3
+    PROMO_MIN: 5000000,
+    PROMO_MAX: 6000000,
+    MAX_BUDGET: 2000000000
+  };
+
+  var TIER_DEFS = [
+    { tier: 1, name: 'Tier 1', label: '소형·전담 진입',
+      vatMin: 8000000, vatMax: 8000000, supplyMin: 7270000, supplyMax: 7270000,
+      publicText: '공고 예산 2억 미만', privateText: '예상 방문객 5천 명 이하',
+      include: '전담 구축 + 주문결제·AI 보고서', note: '셀프 198만 대비 4배', tag: '' },
+    { tier: 2, name: 'Tier 2', label: '중형',
+      vatMin: 9000000, vatMax: 15000000, supplyMin: 8180000, supplyMax: 13640000,
+      publicText: '공고 예산 2억~5억', privateText: '예상 방문객 5천~3만 명',
+      include: '내부 기준 공고 예산 3% 연동', note: '3억=900만 · 5억=1,500만', tag: '' },
+    { tier: 3, name: 'Tier 3', label: '대형·상한',
+      vatMin: 15000000, vatMax: 20000000, supplyMin: 13640000, supplyMax: 18180000,
+      publicText: '공고 예산 5억~7억+', privateText: '예상 방문객 3만 명+',
+      include: '6.7억+는 2,000만 상한 고정', note: '5억~6.7억은 3% 연동', tag: '상한' }
+  ];
+
+  var SELF_PLANS = [
+    { key: 'free',  name: 'FREE',       price: 0,       desc: '모바일 홈페이지 무료 개설 · 행사 안내·공지·기본 설문 · 직접 운영' },
+    { key: 'basic', name: 'SELF BASIC', price: 990000,  desc: '무료 홈페이지 + 웨이팅 부스 무제한 40만 원 + 스탬프 라이트 6곳 50만 원' },
+    { key: 'plus',  name: 'SELF PLUS',  price: 1980000, desc: '무료 홈페이지 + 웨이팅·사전예약 90만 원 + 스탬프 프로 90만 원' }
+  ];
+
+  function tierDef(tier) { return TIER_DEFS[tier - 1] || null; }
+  function fmtMan(n) { return fmtNum(Math.round((Number(n) || 0) / 10000)) + '만'; }
+  function fmtManWon(n) { return fmtMan(n) + ' 원'; }
+  function eokText(won) { return String(Math.round((Number(won) || 0) / 1000000) / 100); }
+  function supplyOf(vat) { return Math.round((Number(vat) || 0) / 1.1 / 10000) * 10000; }
+
+  function tierRangeText(tier) {
+    var d = tierDef(tier);
+    if (!d) return '';
+    if (d.vatMin === d.vatMax) return fmtManWon(d.vatMin);
+    return fmtMan(d.vatMin) + ' ~ ' + fmtManWon(d.vatMax) + (d.tag ? ' (' + d.tag + ')' : '');
+  }
+  function tierSupplyRangeText(tier) {
+    var d = tierDef(tier);
+    if (!d) return '';
+    if (d.supplyMin === d.supplyMax) return fmtManWon(d.supplyMin);
+    return fmtMan(d.supplyMin) + ' ~ ' + fmtManWon(d.supplyMax);
+  }
+
+  function budgetTierOf(budget) {
+    if (!(budget > 0)) return null;
+    if (budget < TIER.BUDGET_T1_MAX) return 1;
+    if (budget <= TIER.BUDGET_T2_MAX) return 2;
+    return 3;
+  }
+
+  function visitorTierOf(visitors) {
+    if (!(visitors > 0)) return null;
+    if (visitors <= TIER.VISITOR_T1_MAX) return 1;
+    if (visitors < TIER.VISITOR_T3_MIN) return 2;
+    return 3;
+  }
+
+  /* 2027 v3 정액 Tier 판정 — Max 룰: 예산 기준과 방문객 기준 중 더 큰 쪽을 최종 적용 */
+  function judgeTier(input) {
+    var inp = input || {};
+    var budget = Math.max(0, Math.min(TIER.MAX_BUDGET, Math.round(Number(inp.budget) || 0)));
+    var visitors = Math.max(0, Math.floor(Number(inp.visitors) || 0));
+    var opmode = inp.opmode === 'self' ? 'self' : 'pro';
+    var promoOn = !!inp.promo;
+
+    var budgetSide = null;
+    var bTier = budgetTierOf(budget);
+    if (bTier !== null) {
+      var raw = Math.round(budget * TIER.RATE / 10000) * 10000;
+      var vat = Math.min(TIER.CAP, Math.max(TIER.FLOOR, raw));
+      budgetSide = {
+        tier: bTier, def: tierDef(bTier), raw: raw, vat: vat, supply: supplyOf(vat),
+        floored: raw < TIER.FLOOR, capped: raw > TIER.CAP
+      };
+    }
+
+    var visitorSide = null;
+    var vTier = visitorTierOf(visitors);
+    if (vTier !== null) {
+      var vd = tierDef(vTier);
+      visitorSide = {
+        tier: vTier, def: vd,
+        vatMin: vd.vatMin, vatMax: vd.vatMax,
+        supplyMin: vd.supplyMin, supplyMax: vd.supplyMax
+      };
+    }
+
+    var finalTier = null, basis = null, tie = false, finalRange = false;
+    if (budgetSide && visitorSide) {
+      tie = budgetSide.tier === visitorSide.tier;
+      if (budgetSide.tier > visitorSide.tier) {
+        finalTier = budgetSide.tier; basis = 'budget';
+      } else if (visitorSide.tier > budgetSide.tier) {
+        finalTier = visitorSide.tier; basis = 'visitors';
+      } else if (budgetSide.vat >= visitorSide.vatMin) {
+        finalTier = budgetSide.tier; basis = 'budget';
+      } else {
+        finalTier = visitorSide.tier; basis = 'visitors';
+      }
+    } else if (budgetSide) {
+      finalTier = budgetSide.tier; basis = 'budget';
+    } else if (visitorSide) {
+      finalTier = visitorSide.tier; basis = 'visitors';
+    }
+
+    var finalVatMin = null, finalVatMax = null, finalSupplyMin = null, finalSupplyMax = null;
+    if (finalTier !== null) {
+      if (basis === 'budget' && budgetSide) {
+        finalVatMin = finalVatMax = budgetSide.vat;
+        finalSupplyMin = finalSupplyMax = budgetSide.supply;
+        finalRange = false;
+      } else {
+        var fd = tierDef(finalTier);
+        finalVatMin = fd.vatMin; finalVatMax = fd.vatMax;
+        finalSupplyMin = fd.supplyMin; finalSupplyMax = fd.supplyMax;
+        finalRange = fd.vatMin !== fd.vatMax;
+      }
+    }
+
+    return {
+      opmode: opmode, budget: budget, visitors: visitors,
+      budgetSide: budgetSide, visitorSide: visitorSide,
+      finalTier: finalTier, basis: basis, tie: tie, finalRange: finalRange,
+      finalVatMin: finalVatMin, finalVatMax: finalVatMax,
+      finalSupplyMin: finalSupplyMin, finalSupplyMax: finalSupplyMax,
+      promo: { on: promoOn, vatMin: TIER.PROMO_MIN, vatMax: TIER.PROMO_MAX,
+               supplyMin: supplyOf(TIER.PROMO_MIN), supplyMax: supplyOf(TIER.PROMO_MAX) }
+    };
+  }
+
+  /* ── 복사용 Tier 판정 요약 텍스트 (+ 옵션 합산 견적) ── */
+  function buildTierSummaryText(j, tq) {
+    var out = [];
+    out.push('[컴인 2027 v3 정액 Tier 판정]');
+    out.push('· 운영 방식: ' + (j.opmode === 'self' ? '주최자 직접 운영 (셀프서비스 추천)' : '컴인 전담 구축 (Tier 1~3)'));
+    out.push('· 공공 공고 예산: ' + (j.budget > 0 ? eokText(j.budget) + '억 원' : '0 (비공개/민간)'));
+    out.push('· 예상 방문객 수: ' + (j.visitors > 0 ? fmtNum(j.visitors) + '명' : '미입력'));
+    if (j.budgetSide) {
+      var bs = j.budgetSide;
+      var bnote = '3% ' + fmtManWon(bs.raw) + (bs.floored ? ' → 하한 800만 원 적용' : (bs.capped ? ' → 상한 2,000만 원 고정' : ''));
+      out.push('· 예산 기준: Tier ' + bs.tier + ' (' + bs.def.label + ') · ' + bnote + ' → ' + fmtManWon(bs.vat) + ' (VAT 포함) · 공급가 ' + fmtManWon(bs.supply));
+    } else {
+      out.push('· 예산 기준: — (공고 예산 비공개/민간)');
+    }
+    if (j.visitorSide) {
+      var vs = j.visitorSide;
+      out.push('· 방문객 기준: Tier ' + vs.tier + ' (' + vs.def.privateText + ') → ' + tierRangeText(vs.tier) + ' · VAT 포함 · 공급가 ' + tierSupplyRangeText(vs.tier));
+    } else {
+      out.push('· 방문객 기준: — (방문객 수 미입력)');
+    }
+    if (j.finalTier !== null) {
+      var basisText = j.basis === 'budget' ? '예산 기준' : '방문객 기준';
+      var amtText = j.finalRange ? tierRangeText(j.finalTier) : fmtManWon(j.finalVatMin);
+      var supText = j.finalRange ? tierSupplyRangeText(j.finalTier) : fmtManWon(j.finalSupplyMin);
+      out.push('· 최종 적용: Tier ' + j.finalTier + ' · ' + basisText + (j.tie ? ' (예산·방문객 동일 Tier)' : '') + ' → ' + amtText + ' · VAT 포함 · 공급가 ' + supText);
+    } else {
+      out.push('· 최종 적용: 판정 대기 — 공고 예산 또는 예상 방문객 수를 입력하세요.');
+    }
+    if (j.opmode === 'self') {
+      out.push('· 셀프서비스 추천: FREE 0원 / SELF BASIC 99만 원 / SELF PLUS 198만 원 (VAT 포함 총액) — 주최자 직접 세팅·운영');
+    }
+    if (j.promo && j.promo.on && root.ComminInternal && root.ComminInternal.tierPromoLine) {
+      out.push(root.ComminInternal.tierPromoLine(j.promo));
+    }
+    out.push('※ Max 룰: 전체 사업비(공고 예산) 3%와 예상 방문객 수 구간 중 더 큰 쪽을 적용합니다.');
+    out.push('※ 키오스크·장비·인력·미디어타워·난수 QR 밴드·다국어 AI·서버 이중화·특화 개발·PG/알림톡 실비는 위 옵션 또는 별도 견적으로 산정합니다.');
+    if (tq) out.push.apply(out, tierTotalLines(tq));
+    return out.join('\n');
+  }
+
+  /* ── Tier 합계 텍스트 조각 ── */
+  function tierTotalLines(tq) {
+    var out = [];
+    out.push('');
+    out.push('▶ 옵션 (공급가 · VAT 별도)');
+    if (!tq.optLines.length) out.push('· 선택 없음');
+    for (var i = 0; i < tq.optLines.length; i++) {
+      var ol = tq.optLines[i];
+      out.push('· ' + ol.name + ' (' + fmtNum(ol.qty) + ol.unit + (ol.perDay ? ' × ' + tq.days + '일' : '') + ') — ' + fmtWon(ol.amount));
+    }
+    out.push('· 알림톡 실비 (별도 정산 · 합계 미포함): ' + fmtNum(tq.alimtalk.count) + '건 × ' + ALIMTALK_UNIT + '원 = ' + fmtWon(tq.alimtalk.amount));
+    out.push('');
+    out.push('▶ 합계 (Tier 정액 + 옵션)');
+    if (tq.selfMode) out.push('· SW · Tier 정액: 없음 (주최자 직접 운영 — 셀프 담기 탭에서 0/99/198만 원)');
+    else if (tq.pending) out.push('· SW · Tier 정액: 판정 대기 (공고 예산 또는 예상 방문객 수 입력)');
+    else out.push('· SW · Tier ' + tq.tier + ' 정액 (VAT 포함): ' + fmtRangeWon(tq.swVatMin, tq.swVatMax) + ' · 공급가 ' + fmtRangeWon(tq.swSupplyMin, tq.swSupplyMax));
+    out.push('· 옵션 합계 (공급가): ' + fmtWon(tq.optSupply));
+    out.push('· 공급가액 (VAT 별도): ' + fmtRangeWon(tq.supplyMin, tq.supplyMax));
+    out.push('· 부가세 (VAT 10%): ' + fmtRangeWon(tq.vatMin, tq.vatMax));
+    out.push('· 총 합계 (VAT 포함): ' + fmtRangeWon(tq.totalMin, tq.totalMax));
+    if (tq.ranged) out.push('※ 방문객 기준 구간의 하한~상한 전체 범위로 계산했습니다(옵션 금액은 양 끝에 동일하게 더함).');
+    return out;
+  }
+
+  /* ══════════════ 2027 셀프서비스(컴인·컴쇼) 담기 — 2026-12-30 확정 · 기능 단가 공급가(VAT 별도) ══════════════ */
+  var SELF = {
+    BASE_DAYS: 3,
+    EXTRA_DAY_PRICE: 100000,
+    ALIMTALK_PRICE: 7,
+    BUNDLE: { key: 'bundle', name: '컴쇼 올인원 3종 묶음팩', listPrice: 1100000, price: 800000, discount: 300000,
+              desc: '관객평가·실시간 투표 + 빙고·퀴즈·행운권 추첨 + 떼창클럽' },
+    FREE: [
+      { key: 'home', name: '모바일 홈페이지', desc: '행사 전용 모바일 홈페이지 무료 개설' },
+      { key: 'guide', name: '행사 안내', desc: '일정·장소·부스 안내' },
+      { key: 'notice', name: '공지', desc: '공지사항 게시' },
+      { key: 'survey', name: '기본 설문', desc: '기본 설문조사' },
+      { key: 'qr', name: '행사 QR 공유', desc: '행사 QR 코드 공유' }
+    ],
+    COMMIN: [
+      { key: 'waiting', name: '웨이팅', desc: '부스 무제한 · 폰으로 대기표·호출', price: 400000, kind: 'toggle' },
+      { key: 'stamp', name: '스탬프투어', desc: '기본형(6곳) 50만 원 · 프로(인증·무제한) 90만 원 — 택1 (상호 배타)', kind: 'stamp',
+        tiers: { basic: { label: '스탬프 기본', price: 500000, desc: '기본형 · 6곳' },
+                 pro:   { label: '스탬프 프로', price: 900000, desc: '인증 · 중복차단 · 리워드 · 통계' } } },
+      { key: 'prereserve', name: '사전 예약', desc: '체험·클래스 사전 선착순 예약', price: 500000, kind: 'toggle' },
+      { key: 'report', name: 'AI 결과 보고서', desc: '행사 종료 후 결과 PDF 자동 생성', price: 500000, kind: 'toggle' },
+      { key: 'extraDays', name: '기간 연장 (+1일)', desc: '기본 3일 초과 1일당 +10만 원', price: 100000, kind: 'days' }
+    ],
+    COMSHOW: [
+      { key: 'eval', name: '관객평가 · 실시간 투표', desc: '부스·공연 별점 평가 · 실시간 인기투표' },
+      { key: 'bingo', name: '빙고 · 퀴즈 · 행운권 추첨', desc: 'QR 참여 미니게임 + 무대 실시간 추첨' },
+      { key: 'ttaechang', name: '떼창클럽', desc: '스마트폰 단독 모드 · LED 밴드 없이' }
+    ],
+    COMSHOW_PRICES: { eval: 300000, bingo: 400000, ttaechang: 400000 },
+    PRESETS: [
+      { id: 'basic', name: 'SELF BASIC', sub: '99만 원 (VAT 포함)', desc: '무료 홈페이지 + 웨이팅 + 스탬프 기본형(6곳)',
+        apply: function (s) { s.waiting = true; s.stamp = 'basic'; } },
+      { id: 'basicComshow', name: 'SELF BASIC + 컴쇼 3종 팩', sub: '187만 원 (VAT 포함)', desc: 'SELF BASIC + 컴쇼 올인원 3종 묶음팩 (80만 원)',
+        apply: function (s) { s.waiting = true; s.stamp = 'basic'; s.eval = true; s.bingo = true; s.ttaechang = true; } },
+      { id: 'plus', name: 'SELF PLUS', sub: '198만 원 (VAT 포함)', desc: '무료 홈페이지 + 웨이팅 + 사전 예약 + 스탬프 프로',
+        apply: function (s) { s.waiting = true; s.prereserve = true; s.stamp = 'pro'; } }
+    ]
+  };
+
+  function selfDefaultState() {
+    return { waiting: false, stamp: 'none', prereserve: false, report: false, extraDays: 0,
+             eval: false, bingo: false, ttaechang: false, alimtalk: 0 };
+  }
+  function selfClone(s) { return JSON.parse(JSON.stringify(s)); }
+
+  function calcSelf(s) {
+    var st = s || {};
+    var lines = [], i, d, stg;
+    if (st.waiting) lines.push({ group: 'commin', key: 'waiting', name: '웨이팅', desc: '부스 무제한', price: 400000, qty: 1, amount: 400000 });
+    if (st.stamp === 'basic' || st.stamp === 'pro') {
+      stg = SELF.COMMIN[1].tiers[st.stamp];
+      lines.push({ group: 'commin', key: 'stamp', variant: st.stamp, name: stg.label, desc: stg.desc, price: stg.price, qty: 1, amount: stg.price });
+    }
+    if (st.prereserve) lines.push({ group: 'commin', key: 'prereserve', name: '사전 예약', desc: '체험·클래스', price: 500000, qty: 1, amount: 500000 });
+    if (st.report) lines.push({ group: 'commin', key: 'report', name: 'AI 결과 보고서', desc: 'PDF 자동 생성', price: 500000, qty: 1, amount: 500000 });
+    var extraDays = Math.max(0, Math.floor(Number(st.extraDays) || 0));
+    if (extraDays > 0) lines.push({ group: 'commin', key: 'extraDays', name: '기간 연장 (+1일)', desc: '기본 3일 초과 ' + extraDays + '일', price: SELF.EXTRA_DAY_PRICE, qty: extraDays, amount: extraDays * SELF.EXTRA_DAY_PRICE });
+
+    var csSel = [];
+    for (i = 0; i < SELF.COMSHOW.length; i++) { d = SELF.COMSHOW[i]; if (st[d.key]) csSel.push(d); }
+    var bundleApplied = csSel.length === 3;
+    if (bundleApplied) {
+      lines.push({ group: 'comshow', key: 'bundle', bundle: true, name: SELF.BUNDLE.name, desc: SELF.BUNDLE.desc,
+        price: SELF.BUNDLE.price, listPrice: SELF.BUNDLE.listPrice, discount: SELF.BUNDLE.discount, qty: 1, amount: SELF.BUNDLE.price });
+    } else {
+      for (i = 0; i < csSel.length; i++) {
+        d = csSel[i];
+        lines.push({ group: 'comshow', key: d.key, name: d.name, desc: d.desc, price: SELF.COMSHOW_PRICES[d.key], qty: 1, amount: SELF.COMSHOW_PRICES[d.key] });
+      }
+    }
+    var comminSupply = 0, comshowSupply = 0, supply = 0;
+    for (i = 0; i < lines.length; i++) {
+      supply += lines[i].amount;
+      if (lines[i].group === 'commin') comminSupply += lines[i].amount; else comshowSupply += lines[i].amount;
+    }
+    var vat = Math.round(supply * 0.1);
+    var total = supply + vat;
+    var alCount = Math.max(0, Math.floor(Number(st.alimtalk) || 0));
+    return {
+      state: st, lines: lines, supply: supply, vat: vat, total: total,
+      comminSupply: comminSupply, comshowSupply: comshowSupply,
+      comshowCount: csSel.length, bundleApplied: bundleApplied,
+      bundleDiscount: bundleApplied ? SELF.BUNDLE.discount : 0,
+      comshowList: bundleApplied ? SELF.BUNDLE.listPrice : comshowSupply,
+      extraDays: extraDays, days: SELF.BASE_DAYS + extraDays,
+      alimtalk: { count: alCount, unit: SELF.ALIMTALK_PRICE, amount: alCount * SELF.ALIMTALK_PRICE }
+    };
+  }
+
+  var SELF_PRESET_KEYS = ['waiting', 'stamp', 'prereserve', 'report', 'extraDays', 'eval', 'bingo', 'ttaechang'];
+
+  function applySelfPreset(state, id) {
+    var p = null, i;
+    for (i = 0; i < SELF.PRESETS.length; i++) if (SELF.PRESETS[i].id === id) p = SELF.PRESETS[i];
+    if (!p) return selfClone(state);
+    var s = selfDefaultState();
+    s.alimtalk = Math.max(0, Math.floor(Number(state && state.alimtalk) || 0));
+    p.apply(s);
+    return s;
+  }
+
+  function activeSelfPreset(state) {
+    for (var i = 0; i < SELF.PRESETS.length; i++) {
+      var p = SELF.PRESETS[i];
+      var t = selfDefaultState();
+      t.alimtalk = state.alimtalk;
+      p.apply(t);
+      var same = true;
+      for (var k = 0; k < SELF_PRESET_KEYS.length; k++) {
+        if (state[SELF_PRESET_KEYS[k]] !== t[SELF_PRESET_KEYS[k]]) { same = false; break; }
+      }
+      if (same) return p.id;
+    }
+    return null;
+  }
+
+  function buildSelfSummaryText(c, tq) {
+    var out = [];
+    out.push('[컴인 2027 셀프 담기 견적 요약]');
+    out.push('· 셀프서비스 (SELF) — 소형 5천 명 이하 · 3일 · 템플릿 · 주최자 직접 세팅·운영');
+    out.push('· 기간: ' + c.days + '일 (기본 3일' + (c.extraDays > 0 ? ' + 연장 ' + c.extraDays + '일' : '') + ')');
+    out.push('· FREE (0원): ' + SELF.FREE.map(function (f) { return f.name; }).join(', '));
+    out.push('');
+    var groups = [{ key: 'commin', title: '▶ 컴인(COMMIN) 운영' }, { key: 'comshow', title: '▶ 컴쇼(COMSHOW) 무대·참여' }];
+    for (var g = 0; g < groups.length; g++) {
+      var rows = [];
+      for (var i = 0; i < c.lines.length; i++) if (c.lines[i].group === groups[g].key) rows.push(c.lines[i]);
+      out.push(groups[g].title);
+      if (!rows.length) {
+        out.push('· 선택 없음');
+      } else {
+        for (i = 0; i < rows.length; i++) {
+          var l = rows[i];
+          if (l.bundle) {
+            out.push('· ' + l.name + ' (' + l.desc + ' · 개별 합 ' + fmtWon(l.listPrice) + ' → ' + fmtWon(l.price) + ' · ' + fmtWon(l.discount) + ' 할인) — ' + fmtWon(l.amount));
+          } else if (l.key === 'extraDays') {
+            out.push('· ' + l.name + ' (' + l.qty + '일) — ' + fmtWon(l.amount));
+          } else {
+            out.push('· ' + l.name + (l.desc ? ' (' + l.desc + ')' : '') + ' — ' + fmtWon(l.amount));
+          }
+        }
+      }
+      out.push('');
+    }
+    if (tq) {
+      out.push('▶ 옵션 (공급가 · VAT 별도)');
+      if (!tq.optLines.length) out.push('· 선택 없음');
+      for (var oi = 0; oi < tq.optLines.length; oi++) {
+        var ol = tq.optLines[oi];
+        out.push('· ' + ol.name + ' (' + fmtNum(ol.qty) + ol.unit + (ol.perDay ? ' × ' + tq.days + '일' : '') + ') — ' + fmtWon(ol.amount));
+      }
+      out.push('');
+      out.push('SW (컴인·컴쇼 선택) 공급가: ' + fmtWon(tq.swSupply));
+      out.push('옵션 합계 (공급가): ' + fmtWon(tq.optSupply));
+    }
+    out.push('공급가액 (VAT 별도): ' + fmtWon(tq ? tq.supply : c.supply));
+    out.push('부가세 (10%): ' + fmtWon(tq ? tq.vat : c.vat));
+    out.push('총액 (VAT 포함): ' + fmtWon(tq ? tq.total : c.total));
+    if (c.bundleApplied) out.push('컴쇼 올인원 3종 묶음팩 할인: -' + fmtWon(c.bundleDiscount) + ' (개별 합 ' + fmtWon(SELF.BUNDLE.listPrice) + ' → ' + fmtWon(SELF.BUNDLE.price) + ')');
+    out.push('알림톡 실비 (별도 정산 · VAT 별도): ' + fmtNum(c.alimtalk.count) + '건 × 7원 = ' + fmtWon(c.alimtalk.amount) + ' (합계 미포함)');
+    out.push('');
+    out.push('※ 셀프 제외(전문 영업형 전용): 주문·결제(PG), 사전 온라인 모임·커뮤니티 → Tier 1(800만~)에서 제공');
+    out.push('※ 실비: 알림톡·문자 7원/건 별도 · 최종 견적은 상담으로 확정됩니다.');
+    return out.join('\n');
+  }
+
+  /* ══════════════ 공통 옵션 (Tier 정액 · 셀프 담기 · MICE 등록 탭 재사용) ══════════════
+     · 표준 견적과 같은 OPT_DEFS 중 알림톡을 제외한 장비·소모품·인력 옵션
+     · 옵션 금액은 공급가(VAT 별도) · 규모 계수×1 고정 · 현장 인력(perDay)은 행사 일수 곱
+     · 알림톡은 실비(7원/건)로 따로 집계해 공급가·VAT·총합계에서 제외 */
+  var ALIMTALK_UNIT = 7;
+  var COMMON_OPT_DEFS = (function () {
+    var arr = [];
+    for (var i = 0; i < OPT_DEFS.length; i++) if (OPT_DEFS[i].key !== 'alimtalk') arr.push(OPT_DEFS[i]);
+    return arr;
+  })();
+
+  function commonOptDef(key) {
+    for (var i = 0; i < COMMON_OPT_DEFS.length; i++) if (COMMON_OPT_DEFS[i].key === key) return COMMON_OPT_DEFS[i];
+    return null;
+  }
+
+  function fmtRangeWon(min, max) { return min === max ? fmtWon(min) : fmtWon(min) + ' ~ ' + fmtWon(max); }
+
+  function calcOptions(opts, days, alimtalkQty) {
+    var d = Math.max(1, Math.floor(Number(days) || 3));
+    var lines = [], optSupply = 0;
+    for (var i = 0; i < COMMON_OPT_DEFS.length; i++) {
+      var o = COMMON_OPT_DEFS[i];
+      var qty = Math.max(0, Math.floor(Number(opts && opts[o.key]) || 0));
+      if (qty <= 0) continue;
+      var amount = Math.round(o.price * qty * (o.perDay ? d : 1));
+      optSupply += amount;
+      lines.push({ key: o.key, name: o.name, desc: o.desc, price: o.price, qty: qty, unit: o.unit, perDay: !!o.perDay, amount: amount, ref: o.ref || '' });
+    }
+    var alCount = Math.max(0, Math.floor(Number(alimtalkQty) || 0));
+    return {
+      days: d, lines: lines, optSupply: optSupply,
+      alimtalk: { count: alCount, unit: ALIMTALK_UNIT, amount: alCount * ALIMTALK_UNIT }
+    };
+  }
+
+  /* Tier 정액(VAT 포함) + 옵션(공급가+VAT 10%)
+     · 예산 기준: 확정 금액(단일) · 방문객 기준 구간: 하한~상한 범위
+     · Tier 1 800만 → 공급가 727만 + 부가세 73만 (Tier 정액 액면 유지)
+     · 옵션 0원일 때 총 합계 = Tier 정액 그대로 (800만·1,500만 등) */
+  function calcTierTotal(j, opts, days, alimtalkQty) {
+    var op = calcOptions(opts, days, alimtalkQty);
+    var swOn = !!(j && j.finalTier !== null && j.opmode !== 'self');
+    var swVatMin = swOn ? j.finalVatMin : 0;
+    var swVatMax = swOn ? j.finalVatMax : 0;
+    if (swVatMax == null) swVatMax = swVatMin;
+    var swSupMin = swOn ? supplyOf(swVatMin) : 0;
+    var swSupMax = swOn ? supplyOf(swVatMax) : 0;
+    var swVatAmtMin = swOn ? (swVatMin - swSupMin) : 0;
+    var swVatAmtMax = swOn ? (swVatMax - swSupMax) : 0;
+    var optVat = Math.round(op.optSupply * 0.1);
+    return {
+      tier: j ? j.finalTier : null, basis: j ? j.basis : null, opmode: j ? j.opmode : 'pro',
+      pending: !!j && j.opmode !== 'self' && j.finalTier === null,
+      selfMode: !!j && j.opmode === 'self',
+      swOn: swOn, ranged: swVatMin !== swVatMax,
+      swVatMin: swVatMin, swVatMax: swVatMax,
+      swSupplyMin: swSupMin, swSupplyMax: swSupMax,
+      swVatAmtMin: swVatAmtMin, swVatAmtMax: swVatAmtMax,
+      optSupply: op.optSupply, optLines: op.lines, optVat: optVat,
+      alimtalk: op.alimtalk, days: op.days,
+      supplyMin: swSupMin + op.optSupply, supplyMax: swSupMax + op.optSupply,
+      vatMin: swVatAmtMin + optVat, vatMax: swVatAmtMax + optVat,
+      totalMin: swVatMin + op.optSupply + optVat, totalMax: swVatMax + op.optSupply + optVat
+    };
+  }
+
+  /* 셀프 담기 SW + 옵션(공급가+VAT 10%) · 알림톡 실비는 합계 미포함 */
+  function calcSelfTotal(c, opts, alimtalkCount) {
+    var days = SELF.BASE_DAYS + Math.max(0, Math.floor(Number(c && c.extraDays) || 0));
+    var alCount = (alimtalkCount != null) ? alimtalkCount : (c && c.alimtalk ? c.alimtalk.count : 0);
+    var op = calcOptions(opts, days, alCount);
+    var supply = (c ? c.supply : 0) + op.optSupply;
+    var vat = Math.round(supply * 0.1);
+    return {
+      swSupply: c ? c.supply : 0, optSupply: op.optSupply, optLines: op.lines,
+      optVat: Math.round(op.optSupply * 0.1), supply: supply, vat: vat, total: supply + vat,
+      alimtalk: op.alimtalk, days: days, extraDays: c ? c.extraDays : 0
+    };
+  }
+
+  /* MICE 등록 기본 견적(공급가, 알림톡 포함) + 컴인 공통 옵션(공급가+VAT 10%) */
+  function calcMiceTotal(q, opts) {
+    var days = q ? Math.max(1, Math.floor(Number(q.days) || 1)) : 1;
+    var op = calcOptions(opts, days, 0);
+    var baseSupply = q ? q.supply : 0;
+    var supply = baseSupply + op.optSupply;
+    var vat = Math.round(supply / 10);
+    var alAmount = 0, alCount = 0;
+    if (q && q.lines) {
+      for (var i = 0; i < q.lines.length; i++) {
+        if (q.lines[i].key === 'alimtalk') { alAmount = q.lines[i].amount; alCount = q.lines[i].qty; }
+      }
+    }
+    return {
+      baseSupply: baseSupply, baseVat: q ? q.vat : 0, baseTotal: q ? q.total : 0,
+      optSupply: op.optSupply, optLines: op.lines, days: days,
+      supply: supply, vat: vat, total: supply + vat,
+      alimtalk: { count: alCount, unit: ALIMTALK_UNIT, amount: alAmount },
+      pgFee: q ? q.pgFee : 0, pgRate: q ? q.pgRate : 0, pgPay: q ? q.pay : 0,
+      curSupply: q ? q.baseSupply : 0, curTotal: q ? q.baseTotal : 0,
+      diff: q ? q.diff : 0, diffRate: q ? q.diffRate : null
+    };
+  }
+
+  function buildMiceOptionsText(mq) {
+    var out = [];
+    out.push('▶ 추가 옵션 (컴인 공통 옵션 · 공급가 VAT 별도)');
+    if (!mq.optLines.length) out.push('· 선택 없음');
+    for (var i = 0; i < mq.optLines.length; i++) {
+      var ol = mq.optLines[i];
+      out.push('· ' + ol.name + ' (' + fmtNum(ol.qty) + ol.unit + (ol.perDay ? ' × ' + mq.days + '일' : '') + ') — ' + fmtWon(ol.amount));
+    }
+    out.push('');
+    out.push('[MICE 등록 + 추가 옵션 합계]');
+    out.push('· SW · MICE 등록 기본 견적 (공급가): ' + fmtWon(mq.baseSupply));
+    out.push('· 옵션 합계 (공급가): ' + fmtWon(mq.optSupply));
+    out.push('· 알림톡 실비 (MICE 견적 포함 · 7원/건): ' + fmtNum(mq.alimtalk.count) + '건 × ' + ALIMTALK_UNIT + '원 = ' + fmtWon(mq.alimtalk.amount));
+    out.push('· PG 수수료 (별도 정산 · 공급가 미포함): ' + fmtWon(mq.pgFee));
+    out.push('· 공급가액 (VAT 별도): ' + fmtWon(mq.supply));
+    out.push('· 부가세 (VAT 10%): ' + fmtWon(mq.vat));
+    out.push('· 총 합계 (VAT 포함): ' + fmtWon(mq.total));
+    return out.join('\n');
+  }
+
   var api = {
     SCALES: SCALES, BASIC_ITEMS: BASIC_ITEMS, CORE_DEFS: CORE_DEFS, ADD_DEFS: ADD_DEFS, OPT_DEFS: OPT_DEFS, PRESETS: PRESETS,
     BASE_BOOTHS: BASE_BOOTHS, EXTRA_BOOTH_PRICE: EXTRA_BOOTH_PRICE,
-    fmtNum: fmtNum, fmtWon: fmtWon, factorStr: factorStr,
+    fmtNum: fmtNum, fmtWon: fmtWon, factorStr: factorStr, fmtRangeWon: fmtRangeWon,
     periodFactor: periodFactor, defaultState: defaultState, sampleState: sampleState, clearState: clearState,
     cloneState: cloneState, coreKeyList: coreKeyList, coreCount: coreCount, freeStatus: freeStatus,
     calcQuote: calcQuote, applyPreset: applyPreset, activePreset: activePreset,
-    comboMessage: comboMessage, badgeText: badgeText, buildSummaryText: buildSummaryText
+    comboMessage: comboMessage, badgeText: badgeText, buildSummaryText: buildSummaryText,
+    TIER: TIER, TIER_DEFS: TIER_DEFS, SELF_PLANS: SELF_PLANS, tierDef: tierDef,
+    fmtMan: fmtMan, fmtManWon: fmtManWon, eokText: eokText, supplyOf: supplyOf,
+    tierRangeText: tierRangeText, tierSupplyRangeText: tierSupplyRangeText,
+    budgetTierOf: budgetTierOf, visitorTierOf: visitorTierOf,
+    judgeTier: judgeTier, buildTierSummaryText: buildTierSummaryText, tierTotalLines: tierTotalLines,
+    SELF: SELF, selfDefaultState: selfDefaultState, selfClone: selfClone, calcSelf: calcSelf,
+    applySelfPreset: applySelfPreset, activeSelfPreset: activeSelfPreset, buildSelfSummaryText: buildSelfSummaryText,
+    ALIMTALK_UNIT: ALIMTALK_UNIT, COMMON_OPT_DEFS: COMMON_OPT_DEFS, commonOptDef: commonOptDef,
+    calcOptions: calcOptions, calcTierTotal: calcTierTotal, calcSelfTotal: calcSelfTotal, calcMiceTotal: calcMiceTotal,
+    buildMiceOptionsText: buildMiceOptionsText
   };
 
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; }
   root.ComminCalc = api;
 })(typeof window !== 'undefined' ? window : globalThis);
+
+/* ══════════════ 컴인 마이스(MICE) 등록 계산 로직 (순수 함수) · window.ComminMiceCalc ══════════════ */
+(function (root) {
+  'use strict';
+
+  /* 엑셀 「요약_권장가」·「8개사_항목별_비교」·「마이스_간단_계산기」 추출 데이터 (build_mice_calc.py가 주입) */
+  var DATA = { rivals: [] };
+
+  var MODES = [
+    { key: 'low',     full: '권장가(하한)', btn: '권장가(하한)', sub: '기본·포럼',       short: '하한' },
+    { key: 'mid',     full: '권장가(중간)', btn: '권장가(중간)', sub: '하한·상한 중간',  short: '중간' },
+    { key: 'high',    full: '권장가(상한)', btn: '권장가(상한)', sub: '학회·컨벤션',     short: '상한' },
+    { key: 'current', full: '컴인 현재가',  btn: '컴인 현재가',  sub: '0413 B 현재 단가', short: '현재가' },
+    { key: 'custom',  full: '직접입력',     btn: '직접입력',     sub: '단가 직접 수정',   short: '직접입력' }
+  ];
+
+  /* 「마이스_간단_계산기」 ① 단가 기준표 — D 하한 · E 중간 · F 상한 · G 직접입력(def) · 현재 = ④ 현재 단가(0413 B) */
+  var PRICES = {
+    prereg:      { low: 1500000, mid: 1750000, high: 2000000, cur: 1000000, def: 1750000 },
+    issue_sw:    { low: 500000,  mid: 650000,  high: 800000,  cur: 0,       def: 650000 },
+    kiosk:       { low: 250000,  mid: 300000,  high: 350000,  curMini: 150000, curStand: 300000, def: 300000 },
+    namecard:    { low: 1800,    mid: 1900,    high: 2000,    cur: 1500,    def: 1900 },
+    ai_namecard: { low: 2500,    mid: 2750,    high: 3000,    cur: 2000,    def: 2750 },
+    staff:       { low: 300000,  mid: 300000,  high: 300000,  cur: 300000,  def: 300000 },
+    travel:      { low: 300000,  mid: 300000,  high: 300000,  cur: 300000,  def: 300000 },
+    alimtalk:    { low: 7,       mid: 7,       high: 7,       cur: 7,       def: 7 },
+    pg:          { low: 0.025,   mid: 0.0275,  high: 0.03,    cur: 0.025,   def: 0.0275 }
+  };
+
+  var KEYS = ['prereg', 'issue_sw', 'kiosk', 'namecard', 'ai_namecard', 'staff', 'travel', 'alimtalk', 'pg'];
+
+  var GROUPS = [
+    { key: 'sw',     icon: '🧩', name: '소프트웨어',     desc: '제값 받기 3대 축 — 사전등록 SW(사전등록+모바일페이지+개인형 정보제공) · 현장 발권 SW 세팅' },
+    { key: 'equip',  icon: '🖨️', name: '현장 발권 장비', desc: '발권 패키지 = 키오스크 + 라벨프린터 + 스캐너 · 1대·3일 기준' },
+    { key: 'goods',  icon: '🏷️', name: '명찰 소모품',    desc: '제값 받기 — 디자인 명찰+목줄 · AI 개인화 명찰(8개사 중 유일)' },
+    { key: 'people', icon: '👥', name: '현장 운영 인력', desc: '1인·1일 단가 · 실견적 5건 모두 30만 원 → 현행 유지' },
+    { key: 'pay',    icon: '💳', name: '결제 · 알림',    desc: '미끼 유지 2종 — 알림톡 7원/건 · 유료 등록 PG 2.5~3.0%' }
+  ];
+
+  var ITEMS = [
+    { key: 'prereg', grp: 'sw', name: '사전등록 + 모바일페이지 + 개인형 정보제공',
+      desc: '등록 폼 · 모바일페이지 · 개인형 정보제공(호텔 배정·셔틀버스·예약 강의) 3종 묶음',
+      unit: '식', qtyKey: 'qPrereg', qtyLabel: '수량', step: 1, uStep: 10000, tag: 'value',
+      rec: '권장 150~200만 — 하한 = 기본·포럼 / 상한 = 학회·컨벤션 · 현재 100만(사전등록+홈페이지 MICE)' },
+    { key: 'issue_sw', grp: 'sw', name: '현장 발권 SW 세팅 (명찰 출력 시스템)',
+      desc: '세팅 · 라벨 템플릿 · 장비 연결 · 테스트 — 현재 0원(장비값에 묻힘) → 별도 항목 신설',
+      unit: '식', qtyKey: 'qIssueSw', qtyLabel: '수량', step: 1, uStep: 10000, tag: 'value',
+      rec: '권장 50~80만 별도 — 기본 세팅 50만 / 다중 데스크·커스텀 라벨 80만' },
+    { key: 'kiosk', grp: 'equip', name: '키오스크·발권기 (발권 패키지)',
+      desc: '키오스크 + 라벨프린터 + 스캐너 · 1대·3일 기준 — 현재 미니 15만 / 스탠드 30만',
+      unit: '대', qtyKey: 'qKiosk', qtyLabel: '대수', step: 1, uStep: 10000, tag: 'value',
+      rec: '권장 25~35만/대 — 단품 유지 시 미니 15만 · 스탠드 30만' },
+    { key: 'namecard', grp: 'goods', name: '디자인 명찰 + 목줄',
+      desc: '행사 디자인 인쇄 명찰 + 목줄 — 현재 1,500원',
+      unit: '개', qtyKey: 'qNamecard', qtyLabel: '매수', step: 50, uStep: 100, tag: 'value',
+      rec: '권장 1,800~2,000원 — 500개 이상 1,800원 / 소량·커스텀 2,000원 + 소량 세팅비 별도' },
+    { key: 'ai_namecard', grp: 'goods', name: 'AI 개인화 명찰',
+      desc: '개인 맞춤 AI 생성 명찰 — 현재 2,000원 · 8개사 중 견적 있는 곳 없음(유일)',
+      unit: '개', qtyKey: 'qAiNamecard', qtyLabel: '매수', step: 10, uStep: 100, tag: 'value',
+      rec: '권장 2,500~3,000원 — 8개사 중 유일한 기술 차별화 프리미엄 라인' },
+    { key: 'staff', grp: 'people', name: '현장 STAFF',
+      desc: '등록 데스크 운영 인력 — 실견적 5건 모두 30만 원', perDay: true,
+      unit: '인·일', qtyKey: 'qStaff', qtyLabel: '인원', step: 1, uStep: 10000, tag: 'keep',
+      rec: '현행 유지 300,000원 / 1인·1일 — 인원 × 행사 일수로 계산' },
+    { key: 'travel', grp: 'people', name: '이동비',
+      desc: '데스크 10곳·스탠드 4곳당 1회 · 현행 유지',
+      unit: '회', qtyKey: 'qTravel', qtyLabel: '횟수', step: 1, uStep: 10000, tag: 'keep',
+      rec: '현행 유지 300,000원 / 1회' },
+    { key: 'alimtalk', grp: 'pay', name: '알림톡',
+      desc: '접수·QR·리마인드 알림 — 실비 · 1인 3건(접수·QR·리마인드) 예시',
+      unit: '건', qtyKey: 'qAlimtalk', qtyLabel: '건수', step: 100, uStep: 1, tag: 'bait',
+      rec: '미끼 유지 7원/건 — 8개사 10~100원(큐알픽·치즈버튼 10원 · 고래 20원 · 딥플러스 문자 100원) 중 최저가' }
+  ];
+
+  var PG_ITEM = {
+    key: 'pg', grp: 'pay', name: '유료 등록 PG 수수료', qtyKey: 'qPay', qtyLabel: '유료 등록 결제액', tag: 'bait',
+    rec: '미끼 유지 2.5~3.0% (0413 3% · 0707 2.5%) — 고래 5.0% 대비 절반 이하 · 결제액에서 별도 정산'
+  };
+
+  var TAGS = {
+    value: { label: '제값 받기', cls: 'tag-value' },
+    bait:  { label: '미끼 유지', cls: 'tag-bait' },
+    keep:  { label: '현행 유지', cls: 'tag-keep' }
+  };
+
+  /* 비교 탭 「지금 계산 중인 단가」 9행 — 요약_권장가 7축 + 현행 유지 2항목 */
+  var AXIS_DEFS = [
+    { key: 'prereg',      label: '사전등록 SW',         kind: 'value', rec: '권장 150~200만 · 현재 100만' },
+    { key: 'issue_sw',    label: '현장 발권 SW 세팅',    kind: 'value', rec: '권장 50~80만 · 현재 0원(장비값에 묻힘)' },
+    { key: 'kiosk',       label: '키오스크·발권기',      kind: 'value', rec: '권장 25~35만/대 · 현재 미니 15만·스탠드 30만' },
+    { key: 'namecard',    label: '디자인 명찰 + 목줄',   kind: 'value', rec: '권장 1,800~2,000원 · 현재 1,500원' },
+    { key: 'ai_namecard', label: 'AI 개인화 명찰',       kind: 'value', rec: '권장 2,500~3,000원 · 현재 2,000원' },
+    { key: 'alimtalk',    label: '알림톡',              kind: 'bait',  rec: '미끼 유지 7원/건 · 8개사 10~100원' },
+    { key: 'pg',          label: '유료 등록 PG 수수료',   kind: 'bait',  rec: '미끼 유지 2.5~3.0% · 고래 5.0%' },
+    { key: 'staff',       label: '현장 STAFF',           kind: 'keep',  rec: '현행 유지 30만/인·일 · 실견적 5건 모두 30만' },
+    { key: 'travel',      label: '이동비',               kind: 'keep',  rec: '현행 유지 30만/회' }
+  ];
+
+  /* 빠른 프리셋 — 500명·1일 포럼 / 1,500명·2일 컨벤션은 엑셀 샘플 A·B와 동일 */
+  var PRESETS = [
+    { id: 'forum500', name: '500명 · 1일 포럼', sub: '권장 하한 · 엑셀 샘플 A',
+      set: { mode: 'low', days: 1, kioskType: 'mini', qPrereg: 1, qIssueSw: 1, qKiosk: 2, qNamecard: 500, qAiNamecard: 30, qStaff: 2, qTravel: 1, qAlimtalk: 1500, qPay: 0 } },
+    { id: 'conv1500', name: '1,500명 · 2일 컨벤션', sub: '권장 상한 · 엑셀 샘플 B',
+      set: { mode: 'high', days: 2, kioskType: 'stand', qPrereg: 1, qIssueSw: 1, qKiosk: 4, qNamecard: 1500, qAiNamecard: 100, qStaff: 4, qTravel: 1, qAlimtalk: 4500, qPay: 15000000 } },
+    { id: 'cong3000', name: '3,000명 · 3일 대형 학회', sub: '권장 상한 · 데스크 6곳 · STAFF 5명×3일',
+      set: { mode: 'high', days: 3, kioskType: 'stand', qPrereg: 1, qIssueSw: 1, qKiosk: 6, qNamecard: 3000, qAiNamecard: 200, qStaff: 5, qTravel: 1, qAlimtalk: 9000, qPay: 30000000 } },
+    { id: 'conf800', name: '800명 · 2일 학술대회', sub: '권장 중간 · 데스크 3곳 · STAFF 3명×2일',
+      set: { mode: 'mid', days: 2, kioskType: 'mini', qPrereg: 1, qIssueSw: 1, qKiosk: 3, qNamecard: 800, qAiNamecard: 50, qStaff: 3, qTravel: 1, qAlimtalk: 2400, qPay: 8000000 } }
+  ];
+
+  var PRESET_KEYS = ['mode', 'days', 'kioskType', 'qPrereg', 'qIssueSw', 'qKiosk', 'qNamecard', 'qAiNamecard', 'qStaff', 'qTravel', 'qAlimtalk', 'qPay'];
+
+  var QTY_LIMITS = {
+    qPrereg: [0, 20], qIssueSw: [0, 20], qKiosk: [0, 99], qNamecard: [0, 100000], qAiNamecard: [0, 100000],
+    qStaff: [0, 500], qTravel: [0, 50], qAlimtalk: [0, 2000000], qPay: [0, 100000000000]
+  };
+  var CUSTOM_LIMITS = {
+    prereg: [0, 100000000], issue_sw: [0, 100000000], kiosk: [0, 100000000], namecard: [0, 10000000],
+    ai_namecard: [0, 10000000], staff: [0, 10000000], travel: [0, 10000000], alimtalk: [0, 100000]
+  };
+
+  /* ── 숫자 포맷 (Intl 없이 동작) ── */
+  function fmtNum(n) {
+    var v = Math.round(Number(n) || 0);
+    var neg = v < 0;
+    var s = String(Math.abs(v));
+    var out = '';
+    while (s.length > 3) { out = ',' + s.slice(-3) + out; s = s.slice(0, -3); }
+    return (neg ? '-' : '') + s + out;
+  }
+  function fmtWon(n) { return fmtNum(n) + '원'; }
+  function fmtSignedWon(n) {
+    var v = Math.round(Number(n) || 0);
+    if (v === 0) return '0원';
+    return (v > 0 ? '+' : '−') + fmtWon(Math.abs(v));
+  }
+  function fmtRate(r) {
+    var p = Math.round(Number(r) * 10000) / 100;
+    if (!isFinite(p)) p = 0;
+    var s = (Math.abs(p - Math.round(p)) < 1e-9) ? p.toFixed(1) : String(p);
+    return s + '%';
+  }
+  function fmtRatePoint(r) {
+    var p = Math.round(Number(r) * 10000) / 100;
+    if (!isFinite(p)) p = 0;
+    var s = (Math.abs(p - Math.round(p)) < 1e-9) ? p.toFixed(1) : String(p);
+    return s + '%p';
+  }
+  function fmtChange(rate) {
+    if (rate === null || rate === undefined || !isFinite(rate)) return '—';
+    var p = rate * 100;
+    if (Math.abs(p) < 0.05) return '0.0%';
+    return (p > 0 ? '+' : '−') + Math.abs(p).toFixed(1) + '%';
+  }
+  function fmtMan(n) {
+    var v = Math.round((Number(n) || 0) / 10000 * 10) / 10;
+    return String(v) + '만';
+  }
+  function toInt(v, min, max, def) {
+    var n = Math.floor(Number(v));
+    if (!isFinite(n)) n = def;
+    if (n < min) n = min;
+    if (n > max) n = max;
+    return n;
+  }
+  function toNum(v, min, max, def) {
+    var n = Number(v);
+    if (!isFinite(n)) n = def;
+    if (n < min) n = min;
+    if (n > max) n = max;
+    return n;
+  }
+  function clampInt(v, min, max, def) { return toInt(v, min, max, def); }
+
+  /* ── 상태 ── */
+  function defaultState() {
+    return {
+      tab: 'calc', mode: 'low', days: 1, kioskType: 'mini', vatView: 'incl', cmpCat: 0,
+      qPrereg: 1, qIssueSw: 1, qKiosk: 2, qNamecard: 500, qAiNamecard: 30, qStaff: 2, qTravel: 1, qAlimtalk: 1500, qPay: 0,
+      c_prereg: 1750000, c_issue_sw: 650000, c_kiosk: 300000, c_namecard: 1900, c_ai_namecard: 2750,
+      c_staff: 300000, c_travel: 300000, c_alimtalk: 7, c_pg: 2.75
+    };
+  }
+  function cloneState(s) { return JSON.parse(JSON.stringify(s)); }
+
+  function applyPreset(state, id) {
+    var p = null, i, k;
+    for (i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) p = PRESETS[i];
+    if (!p) return cloneState(state);
+    var s = cloneState(state);
+    for (k in p.set) if (Object.prototype.hasOwnProperty.call(p.set, k)) s[k] = p.set[k];
+    return s;
+  }
+  function activePreset(state) {
+    var i, j, k;
+    for (i = 0; i < PRESETS.length; i++) {
+      var p = PRESETS[i], same = true;
+      for (j = 0; j < PRESET_KEYS.length; j++) {
+        k = PRESET_KEYS[j];
+        if (String(state[k]) !== String(p.set[k])) { same = false; break; }
+      }
+      if (same) return p.id;
+    }
+    return null;
+  }
+  /* 첫 화면 기본값 = 500명 1일 포럼(권장 하한) · 초기화도 이 상태로 */
+  function sampleState() { return applyPreset(defaultState(), 'forum500'); }
+  function clearState() { return sampleState(); }
+
+  function sanitize(s) {
+    if (['low', 'mid', 'high', 'current', 'custom'].indexOf(s.mode) < 0) s.mode = 'low';
+    if (s.tab !== 'calc' && s.tab !== 'compare') s.tab = 'calc';
+    if (s.vatView !== 'incl' && s.vatView !== 'excl') s.vatView = 'incl';
+    if (s.kioskType !== 'mini' && s.kioskType !== 'stand') s.kioskType = 'mini';
+    s.days = toInt(s.days, 1, 14, 1);
+    Object.keys(QTY_LIMITS).forEach(function (k) { s[k] = toInt(s[k], QTY_LIMITS[k][0], QTY_LIMITS[k][1], 0); });
+    Object.keys(CUSTOM_LIMITS).forEach(function (k) {
+      var d = PRICES[k] ? PRICES[k].def : 0;
+      s['c_' + k] = toInt(s['c_' + k], CUSTOM_LIMITS[k][0], CUSTOM_LIMITS[k][1], d);
+    });
+    s.c_pg = toNum(s.c_pg, 0, 30, 2.75);
+    s.cmpCat = 0;
+    return s;
+  }
+
+  function modeInfo(key) {
+    for (var i = 0; i < MODES.length; i++) if (MODES[i].key === key) return MODES[i];
+    return MODES[0];
+  }
+
+  /* 적용 단가 — mode가 current면 0413 B 현재 단가(키오스크는 미니/스탠드 구분) */
+  function unitOf(s, key, mode) {
+    var p = PRICES[key];
+    if (mode === 'current') {
+      if (key === 'kiosk') return s.kioskType === 'stand' ? p.curStand : p.curMini;
+      return p.cur;
+    }
+    if (mode === 'custom') {
+      if (key === 'pg') return (Number(s.c_pg) || 0) / 100;
+      var v = Number(s['c_' + key]);
+      if (!isFinite(v) || v < 0) v = p.def;
+      return v;
+    }
+    return p[mode];
+  }
+
+  function unitDiff(applied, cur) {
+    var d = applied - cur;
+    if (d === 0) return { cls: 'same', text: '현재가 그대로' };
+    if (cur === 0) return { cls: d > 0 ? 'up' : 'down', text: (d > 0 ? '+' : '−') + fmtWon(Math.abs(d)) + ' · 신설' };
+    var r = Math.abs(d) / cur * 100;
+    return { cls: d > 0 ? 'up' : 'down', text: (d > 0 ? '+' : '−') + fmtWon(Math.abs(d)) + ' (' + (d > 0 ? '+' : '−') + r.toFixed(1) + '%)' };
+  }
+  function rateDiff(a, c) {
+    var d = a - c;
+    if (Math.abs(d) < 1e-9) return { cls: 'same', text: '현재가 그대로' };
+    return { cls: d > 0 ? 'up' : 'down', text: (d > 0 ? '+' : '−') + fmtRatePoint(Math.abs(d)) };
+  }
+
+  function calcQuote(s) {
+    var i, k;
+    var mode = s.mode;
+    var mi = modeInfo(mode);
+    var units = {}, curUnits = {};
+    for (i = 0; i < KEYS.length; i++) {
+      k = KEYS[i];
+      units[k] = unitOf(s, k, mode);
+      curUnits[k] = unitOf(s, k, 'current');
+    }
+    var days = Math.max(1, Math.floor(Number(s.days) || 1));
+    var lines = [];
+    for (i = 0; i < ITEMS.length; i++) {
+      var it = ITEMS[i];
+      var n = Math.max(0, Math.floor(Number(s[it.qtyKey]) || 0));
+      var qty = it.perDay ? n * days : n;
+      var unit = units[it.key], baseUnit = curUnits[it.key];
+      var amount = Math.round(qty * unit);
+      var baseAmount = Math.round(qty * baseUnit);
+      lines.push({
+        key: it.key, grp: it.grp, name: it.name, qty: qty, inputQty: n, perDay: !!it.perDay,
+        unit: unit, baseUnit: baseUnit, unitLabel: it.unit, amount: amount, baseAmount: baseAmount,
+        diff: amount - baseAmount
+      });
+    }
+    var supply = 0, baseSupply = 0;
+    for (i = 0; i < lines.length; i++) { supply += lines[i].amount; baseSupply += lines[i].baseAmount; }
+    var vat = Math.round(supply / 10);          /* = ROUND(공급가*0.1, 0) */
+    var baseVat = Math.round(baseSupply / 10);
+    var total = supply + vat, baseTotal = baseSupply + baseVat;
+
+    var pay = Math.max(0, Math.floor(Number(s.qPay) || 0));
+    var pgRate = units.pg, pgBaseRate = curUnits.pg;
+    var pgFee = Math.round(pay * pgRate), pgBaseFee = Math.round(pay * pgBaseRate);
+
+    var groups = {};
+    for (i = 0; i < GROUPS.length; i++) groups[GROUPS[i].key] = { amount: 0, baseAmount: 0, lines: [] };
+    for (i = 0; i < lines.length; i++) {
+      groups[lines[i].grp].amount += lines[i].amount;
+      groups[lines[i].grp].baseAmount += lines[i].baseAmount;
+      groups[lines[i].grp].lines.push(lines[i]);
+    }
+
+    var diff = supply - baseSupply;
+    var diffRate = baseSupply > 0 ? diff / baseSupply : null;
+    var totalDiff = total - baseTotal;
+
+    return {
+      state: s, mode: mode, modeInfo: mi, days: days, units: units, curUnits: curUnits,
+      lines: lines, groups: groups,
+      supply: supply, vat: vat, total: total,
+      baseSupply: baseSupply, baseVat: baseVat, baseTotal: baseTotal,
+      diff: diff, diffRate: diffRate, totalDiff: totalDiff,
+      pay: pay, pgRate: pgRate, pgFee: pgFee, pgBaseRate: pgBaseRate, pgBaseFee: pgBaseFee, pgDiff: pgFee - pgBaseFee
+    };
+  }
+
+  function modeHint(s) {
+    var k = s.kioskType === 'stand' ? '스탠드 30만' : '미니 15만';
+    if (s.mode === 'low') return '권장가(하한) — 사전등록 150만 · 발권 SW 세팅 50만 · 키오스크 25만/대 · 명찰 1,800원 · AI 명찰 2,500원 · 알림톡 7원 · PG 2.5%';
+    if (s.mode === 'mid') return '권장가(중간) — 사전등록 175만 · 발권 SW 세팅 65만 · 키오스크 30만/대 · 명찰 1,900원 · AI 명찰 2,750원 · 알림톡 7원 · PG 2.75%';
+    if (s.mode === 'high') return '권장가(상한) — 사전등록 200만 · 발권 SW 세팅 80만 · 키오스크 35만/대 · 명찰 2,000원 · AI 명찰 3,000원 · 알림톡 7원 · PG 3.0%';
+    if (s.mode === 'current') return '컴인 현재가(0413 B) — 사전등록 100만 · 발권 SW 세팅 0원 · 키오스크 ' + k + '/대 · 명찰 1,500원 · AI 명찰 2,000원 · 알림톡 7원 · PG 2.5%';
+    return '직접입력 — 각 항목 카드의 적용 단가 칸에서 단가를 고칠 수 있습니다 (초기값 = 엑셀 단가표 직접입력 열)';
+  }
+
+  function badgeText(q) {
+    if (q.mode === 'current') return '컴인 현재가(0413 B) 적용 중 — 다른 모드로 바꾸면 권장가 대비 차액이 보입니다';
+    if (q.mode === 'custom') return '직접입력 단가 적용 — 현재가 대비 ' + fmtSignedWon(q.diff) + ' (' + fmtChange(q.diffRate) + ')';
+    return q.modeInfo.full + ' 적용 — 현재가 대비 ' + fmtSignedWon(q.diff) + ' (' + fmtChange(q.diffRate) + ')';
+  }
+  function badgeClass(q) {
+    return (q.mode !== 'current' && q.diff > 0) ? ' applied' : '';
+  }
+
+  /* 비교 탭 「지금 계산 중인 단가」 상태 — 권장 범위 대비 어디인지 */
+  function axisStatus(s) {
+    var q = calcQuote(s);
+    var out = [];
+    AXIS_DEFS.forEach(function (d) {
+      var u = q.units[d.key];
+      var p = PRICES[d.key];
+      var st;
+      if (d.kind === 'value') {
+        if (u < p.low) st = { cls: 'low', text: '권장 하한보다 ' + fmtWon(p.low - u) + ' 낮음' };
+        else if (u > p.high) st = { cls: 'high', text: '권장 상한보다 ' + fmtWon(u - p.high) + ' 높음' };
+        else st = { cls: 'good', text: '권장 범위 이내' };
+      } else if (d.kind === 'bait') {
+        if (d.key === 'alimtalk') {
+          st = u <= p.cur ? { cls: 'bait', text: '미끼 유지 · 8개사 최저가 (10~100원)' } : { cls: 'high', text: '8개사 범위(10~100원) 확인' };
+        } else {
+          st = u <= p.high ? { cls: 'bait', text: '미끼 유지 · 고래 5.0% 대비 −' + fmtRatePoint(0.05 - u) } : { cls: 'high', text: '고래 5.0% 이상' };
+        }
+      } else {
+        st = { cls: 'keep', text: '현행 유지' };
+      }
+      out.push({
+        key: d.key, label: d.label, rec: d.rec,
+        unitText: d.key === 'pg' ? fmtRate(u) : fmtWon(u),
+        status: st
+      });
+    });
+    return out;
+  }
+
+  /* ── 복사용 견적서 텍스트 ── */
+  function buildQuoteText(q) {
+    var out = [];
+    out.push('[컴인 마이스 등록 시스템 견적]');
+    out.push('· 단가 모드: ' + q.modeInfo.full + ' · 2026-12-29 기준 · VAT 별도 원 단위');
+    out.push('· 행사: ' + q.days + '일 · 현장 STAFF ' + q.state.qStaff + '명 × ' + q.days + '일 = ' + (q.state.qStaff * q.days) + '인·일');
+    out.push('');
+    GROUPS.forEach(function (g) {
+      var gr = q.groups[g.key];
+      if (!gr.lines.length) return;
+      out.push('▶ ' + g.name);
+      gr.lines.forEach(function (l) {
+        var detail;
+        if (l.perDay) detail = l.inputQty + '명 × ' + q.days + '일(' + l.qty + '인·일) × ' + fmtWon(l.unit);
+        else detail = fmtNum(l.qty) + l.unitLabel + ' × ' + fmtWon(l.unit);
+        out.push('· ' + l.name + ' — ' + detail + ' = ' + fmtWon(l.amount));
+      });
+      if (g.key === 'pay') {
+        out.push('· ' + PG_ITEM.name + ' — 결제액 ' + fmtWon(q.pay) + ' × ' + fmtRate(q.pgRate) + ' = ' + fmtWon(q.pgFee) + ' (별도 정산 · 공급가 미포함)');
+      }
+      out.push('');
+    });
+    out.push('공급가액 (VAT 별도): ' + fmtWon(q.supply));
+    out.push('부가세 (10%): ' + fmtWon(q.vat));
+    out.push('총액 (VAT 포함): ' + fmtWon(q.total));
+    out.push('');
+    out.push('[컴인 현재가(0413 B) 대비]');
+    out.push('· 컴인 현재가 (같은 조건 · 공급가): ' + fmtWon(q.baseSupply));
+    out.push('· 차액 (공급가): ' + fmtSignedWon(q.diff) + ' (' + fmtChange(q.diffRate) + ')');
+    out.push('· 총액 차이 (VAT 포함): ' + fmtSignedWon(q.totalDiff));
+    out.push('· PG 수수료 (별도): 현재 2.5% 기준 ' + fmtWon(q.pgBaseFee) + ' → 적용 ' + fmtRate(q.pgRate) + ' ' + fmtWon(q.pgFee));
+    out.push('');
+    out.push('※ 부가세 10%는 공급가의 10%를 원 단위로 반올림했습니다. PG 수수료는 고객 결제액에서 별도 차감·정산되며 공급가에 포함되지 않습니다.');
+    out.push('※ 권장가는 2026-12-29 협의 기준이며 실제 견적 적용 전 최종 확인이 필요합니다.');
+    return out.join('\n');
+  }
+
+  var api = {
+    DATA: DATA, MODES: MODES, PRICES: PRICES, KEYS: KEYS, GROUPS: GROUPS, ITEMS: ITEMS, PG_ITEM: PG_ITEM, TAGS: TAGS,
+    AXIS_DEFS: AXIS_DEFS, PRESETS: PRESETS, PRESET_KEYS: PRESET_KEYS, QTY_LIMITS: QTY_LIMITS, CUSTOM_LIMITS: CUSTOM_LIMITS,
+    fmtNum: fmtNum, fmtWon: fmtWon, fmtSignedWon: fmtSignedWon, fmtRate: fmtRate, fmtRatePoint: fmtRatePoint,
+    fmtChange: fmtChange, fmtMan: fmtMan, clampInt: clampInt,
+    defaultState: defaultState, sampleState: sampleState, clearState: clearState, cloneState: cloneState,
+    applyPreset: applyPreset, activePreset: activePreset, sanitize: sanitize, modeInfo: modeInfo,
+    unitOf: unitOf, unitDiff: unitDiff, rateDiff: rateDiff, calcQuote: calcQuote, modeHint: modeHint,
+    badgeText: badgeText, badgeClass: badgeClass, axisStatus: axisStatus, buildQuoteText: buildQuoteText
+  };
+
+  if (typeof module !== 'undefined' && module.exports) { module.exports = api; }
+  root.ComminMiceCalc = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
 </script>
+
 
 <script id="calc-ui">
 /* ══════════════ 화면 제어 ══════════════ */
 (function () {
   'use strict';
   var C = window.ComminCalc;
+  var M = window.ComminMiceCalc;
   var PREFIX = 'ccalc_';
   var state = loadState();
   var detailOpen = false;
@@ -944,7 +2348,7 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
       '<span class="preset-sub">' + p.sub + '</span></button>';
   }).join('');
 
-  el('scaleSeg').innerHTML = ['small', 'mid', 'large'].map(function (k) {
+  el('scaleSeg').innerHTML = ['small', 'mid', 'large', 'xl'].map(function (k) {
     var s = C.SCALES[k];
     return '<button type="button" class="seg-btn" role="radio" aria-checked="false" data-scale="' + k + '">' +
       '<b>' + s.label + ' <span class="fac">×' + s.factor.toFixed(1) + '</span></b>' +
@@ -979,7 +2383,7 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
           '<span class="item-price" data-price="stamp"></span></div>' +
           '<div class="seg seg-stamp" role="radiogroup" aria-label="스탬프투어">' +
           '<button type="button" class="seg-btn" role="radio" aria-checked="false" data-stamp="none"><b>해제</b><small>선택 안 함</small></button>' +
-          '<button type="button" class="seg-btn" role="radio" aria-checked="false" data-stamp="light"><b>라이트</b><small>120만 원 · 비인증 6곳</small></button>' +
+          '<button type="button" class="seg-btn" role="radio" aria-checked="false" data-stamp="light"><b>라이트</b><small>120만 원 · 기본형 6곳</small></button>' +
           '<button type="button" class="seg-btn" role="radio" aria-checked="false" data-stamp="pro"><b>프로</b><small>240만 원 · 인증·통계</small></button>' +
           '</div></div>';
       } else if (d.booths) {
@@ -1048,6 +2452,7 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
   buildCore();
   buildAddons();
   buildOptions();
+  buildSelfLists();
 
   /* ── 요약 바 / 사이드 카드 뼈대 ── */
   function buildSummary(container) {
@@ -1161,7 +2566,7 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
     q.lines.forEach(function (l) { lineMap[l.key] = l; });
 
     /* 프리셋 활성 표시 */
-    var active = state.preset || ''; //= C.activePreset(state);
+    var active = C.activePreset(state);
     Array.prototype.forEach.call(document.querySelectorAll('#presets .preset'), function (b) {
       b.classList.toggle('active', b.getAttribute('data-preset') === active);
     });
@@ -1468,6 +2873,845 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
       else openFallback(text);
     });
   }
+
+  /* ══════════════ 2027 v3 정액 Tier 판정기 UI ══════════════ */
+  var TPREFIX = 'ctier_';
+  function tierSample() { return { opmode: 'pro', budget: 180000000, visitors: 30000, promo: false }; }
+  function tierEmpty() { return { opmode: 'pro', budget: 0, visitors: 0, promo: false }; }
+  function clampBudget(v) {
+    var n = Math.round(Number(v) || 0);
+    if (!isFinite(n) || n < 0) n = 0;
+    if (n > 2000000000) n = 2000000000;
+    return n;
+  }
+  function sanitizeTier(t) {
+    if (t.opmode !== 'self') t.opmode = 'pro';
+    t.budget = clampBudget(t.budget);
+    t.visitors = clampInt(t.visitors, 0, 10000000, 0);
+    t.promo = !!t.promo;
+    return t;
+  }
+  function loadTier() {
+    var t = tierSample();
+    try {
+      var op = window.localStorage.getItem(TPREFIX + 'opmode');
+      if (op === 'self' || op === 'pro') t.opmode = op;
+      var b = window.localStorage.getItem(TPREFIX + 'budget');
+      if (b !== null && isFinite(Number(b))) t.budget = Number(b);
+      var v = window.localStorage.getItem(TPREFIX + 'visitors');
+      if (v !== null && isFinite(Number(v))) t.visitors = Number(v);
+      var p = window.localStorage.getItem(TPREFIX + 'promo');
+      if (p !== null) t.promo = (p === '1' || p === 'true');
+    } catch (e) {}
+    return sanitizeTier(t);
+  }
+  function saveTier() {
+    try {
+      window.localStorage.setItem(TPREFIX + 'opmode', tierState.opmode);
+      window.localStorage.setItem(TPREFIX + 'budget', String(tierState.budget));
+      window.localStorage.setItem(TPREFIX + 'visitors', String(tierState.visitors));
+      window.localStorage.setItem(TPREFIX + 'promo', tierState.promo ? '1' : '0');
+    } catch (e) {}
+  }
+  var tierState = loadTier();
+  var mode = 'quote';
+  try {
+    var savedMode = window.localStorage.getItem('ccalc_mode');
+    if (savedMode === 'tier' || savedMode === 'quote' || savedMode === 'self' || savedMode === 'mice') mode = savedMode;
+  } catch (e) {}
+
+  function setMode(m) {
+    mode = (m === 'tier') ? 'tier' : (m === 'self' ? 'self' : (m === 'mice' ? 'mice' : 'quote'));
+    try { window.localStorage.setItem('ccalc_mode', mode); } catch (e) {}
+    document.body.classList.toggle('tier-mode', mode === 'tier');
+    document.body.classList.toggle('self-mode', mode === 'self');
+    document.body.classList.toggle('mice-mode', mode === 'mice');
+    el('quotePanel').classList.toggle('hidden', mode !== 'quote');
+    el('tierPanel').classList.toggle('hidden', mode !== 'tier');
+    el('selfPanel').classList.toggle('hidden', mode !== 'self');
+    el('micePanel').classList.toggle('hidden', mode !== 'mice');
+    Array.prototype.forEach.call(document.querySelectorAll('#modeTabs .mode-tab'), function (b) {
+      var act = b.getAttribute('data-mode') === mode;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-selected', act ? 'true' : 'false');
+    });
+    if (mode === 'tier') {
+      document.body.style.paddingBottom = '28px';
+      renderTier();
+    } else if (mode === 'self') {
+      document.body.style.paddingBottom = '28px';
+      renderSelf();
+    } else if (mode === 'mice') {
+      document.body.style.paddingBottom = '28px';
+      renderMice();
+    } else {
+      render();
+    }
+  }
+
+  function setTierField(k, v) {
+    tierState[k] = v;
+    tierState = sanitizeTier(tierState);
+    saveTier();
+    renderTier();
+  }
+
+  function resetTier() {
+    tierState = tierEmpty();
+    xoptStates.tier = xoptDefaults();
+    saveTier();
+    saveXOptAll('tier');
+    renderTier();
+    showToast('Tier 입력과 옵션을 비웠습니다.');
+  }
+
+  function doTierCopy() {
+    var j = C.judgeTier(tierState);
+    var tq = C.calcTierTotal(j, xoptStates.tier, xoptStates.tier.days, xoptStates.tier.alimtalk);
+    var text = C.buildTierSummaryText(j, tq);
+    copyText(text).then(function (ok) {
+      if (ok) showToast('복사 완료! 카톡·메일에 붙여넣으세요.');
+      else openFallback(text);
+    });
+  }
+
+  function renderTier() {
+    tierState = sanitizeTier(tierState);
+    /* 내부 전용 카드가 없는 공유용 버전에서는 항상 꺼짐 */
+    if (!el('promoItem')) tierState.promo = false;
+    var j = C.judgeTier(tierState);
+    var self = tierState.opmode === 'self';
+    var tq = C.calcTierTotal(j, xoptStates.tier, xoptStates.tier.days, xoptStates.tier.alimtalk);
+
+    Array.prototype.forEach.call(document.querySelectorAll('#opModeSeg .seg-btn'), function (b) {
+      var act = b.getAttribute('data-opmode') === tierState.opmode;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-checked', act ? 'true' : 'false');
+    });
+    el('opModeHint').textContent = self
+      ? '주최자 직접 운영 — 템플릿 그대로 세팅·운영하는 셀프서비스(FREE 0원 / SELF BASIC 99만 / SELF PLUS 198만 원)를 추천합니다. 방문객 수와 무관합니다.'
+      : '컴인 전담 구축 — 제안·세팅·당일 운영 책임까지 포함한 Tier 1~3 정액(800만 ~ 2,000만 원)을 판정합니다.';
+
+    var bInput = el('budgetInput');
+    var bStr = tierState.budget > 0 ? String(Math.round(tierState.budget / 1000000) / 100) : '0';
+    if (document.activeElement !== bInput) bInput.value = bStr;
+    var bRange = el('budgetRange');
+    var rStr = String(Math.round(tierState.budget / 10000000));
+    if (bRange.value !== rStr) bRange.value = rStr;
+    var bh;
+    if (j.budgetSide) {
+      var bs = j.budgetSide;
+      bh = '공고 예산 ' + C.eokText(j.budget) + '억 원 → 3% ' + C.fmtManWon(bs.raw) +
+        (bs.floored ? ' → 하한 800만 원 적용' : (bs.capped ? ' → 상한 2,000만 원 고정' : '')) +
+        ' · 예산 기준 Tier ' + bs.tier + ' · ' + C.fmtManWon(bs.vat) + ' (VAT 포함 · 공급가 ' + C.fmtManWon(bs.supply) + ')';
+    } else {
+      bh = '0 = 비공개/민간 — 공고 예산 없이 방문객 기준 구간만 적용됩니다.';
+    }
+    el('budgetHint').textContent = bh;
+
+    var vInput = el('visitorInput');
+    var vStr = String(tierState.visitors);
+    if (document.activeElement !== vInput) vInput.value = vStr;
+    Array.prototype.forEach.call(document.querySelectorAll('#visitorSeg .seg-btn'), function (b) {
+      var vv = Number(b.getAttribute('data-visitor'));
+      var act = false;
+      if (tierState.visitors > 0) {
+        if (vv === 5000) act = tierState.visitors <= 5000;
+        else if (vv === 15000) act = tierState.visitors > 5000 && tierState.visitors < 30000;
+        else act = tierState.visitors >= 30000;
+      }
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-checked', act ? 'true' : 'false');
+    });
+    el('visitorHint').textContent = j.visitorSide
+      ? '예상 방문객 ' + C.fmtNum(j.visitors) + '명 → 방문객 기준 Tier ' + j.visitorSide.tier + ' (' + j.visitorSide.def.privateText.replace('예상 방문객 ', '') + ') · ' + C.tierRangeText(j.visitorSide.tier)
+      : '방문객 수를 입력하거나 구간 버튼(~5천 / 5천~3만 / 3만+)을 누르세요.';
+
+    var pItem = el('promoItem');
+    if (pItem) pItem.classList.toggle('on', tierState.promo);
+    var pt = document.querySelector('[data-promo-toggle]');
+    if (pt) pt.setAttribute('aria-pressed', tierState.promo ? 'true' : 'false');
+
+    var finalBox = el('tierFinal');
+    finalBox.classList.remove('pending', 'self');
+    if (self) {
+      finalBox.classList.add('self');
+      el('tierFinalLabel').textContent = '운영 방식 · 주최자 직접 운영';
+      el('tierFinalTier').textContent = '셀프서비스 추천';
+      el('tierBasisBadge').textContent = '셀프서비스';
+      el('tierFinalAmt').textContent = '0 / 99 / 198만 원';
+      el('tierFinalSub').textContent = 'VAT 포함 총액 · FREE 0원 · SELF BASIC 99만 원 · SELF PLUS 198만 원 — 주최자 직접 세팅·운영';
+      el('tierBasisPill').textContent = '셀프서비스 추천';
+    } else if (j.finalTier === null) {
+      finalBox.classList.add('pending');
+      el('tierFinalLabel').textContent = '최종 적용 구간 — 더 큰 쪽 기준 (Max 룰)';
+      el('tierFinalTier').textContent = '판정 대기';
+      el('tierBasisBadge').textContent = '—';
+      el('tierFinalAmt').textContent = '공고 예산 또는 방문객 수 입력';
+      el('tierFinalSub').textContent = '공고 예산(억 원) 또는 예상 방문객 수를 입력하면 Tier 1~3를 바로 판정합니다.';
+      el('tierBasisPill').textContent = '판정 대기';
+    } else {
+      var basisText = j.basis === 'budget' ? '예산 기준' : '방문객 기준';
+      var amtText = j.finalRange ? C.tierRangeText(j.finalTier) : C.fmtManWon(j.finalVatMin);
+      var supText = j.finalRange ? C.tierSupplyRangeText(j.finalTier) : C.fmtManWon(j.finalSupplyMin);
+      el('tierFinalLabel').textContent = '최종 적용 구간 — 더 큰 쪽 기준 (Max 룰)';
+      el('tierFinalTier').textContent = 'Tier ' + j.finalTier;
+      el('tierBasisBadge').textContent = basisText;
+      el('tierFinalAmt').textContent = amtText;
+      el('tierFinalSub').textContent = 'VAT 포함 · 공급가 ' + supText + (j.tie ? ' · 예산·방문객 동일 Tier' : '');
+      el('tierBasisPill').textContent = basisText;
+    }
+
+    var pb = el('promoBanner');
+    if (pb) {
+      if (tierState.promo && window.ComminInternal) {
+        pb.classList.remove('hidden');
+        pb.textContent = window.ComminInternal.tierPromoBanner(self, j.finalTier, j.promo, C);
+      } else {
+        pb.classList.add('hidden');
+        pb.textContent = '';
+      }
+    }
+
+    var bd = '';
+    if (self) {
+      bd += '<div class="tier-calc-title">셀프서비스 3종 (VAT 포함 총액)</div><div class="self-plans">';
+      C.SELF_PLANS.forEach(function (p) {
+        bd += '<div class="self-plan"><b>' + p.name + '</b><span class="self-price">' + (p.price === 0 ? '0원' : C.fmtManWon(p.price)) + '</span><small>' + p.desc + '</small></div>';
+      });
+      bd += '</div><div class="tier-calc-title">참고 · 컴인 전담 구축 전환 시 Tier 판정</div>';
+    } else {
+      bd += '<div class="tier-calc-title">판정 근거 — 예산 기준 vs 방문객 기준 (더 큰 쪽 적용)</div>';
+    }
+    var winB = !self && j.finalTier !== null && j.basis === 'budget';
+    var winV = !self && j.finalTier !== null && j.basis === 'visitors';
+    if (j.budgetSide) {
+      var bs2 = j.budgetSide;
+      var bdesc = '공고 예산 ' + C.eokText(j.budget) + '억 원 × 3% = ' + C.fmtManWon(bs2.raw) +
+        (bs2.floored ? ' → 하한 800만 원 적용' : (bs2.capped ? ' → 상한 2,000만 원 고정' : '')) +
+        ' · VAT 포함 · 공급가 ' + C.fmtManWon(bs2.supply);
+      bd += '<div class="tier-side' + (winB ? ' win' : '') + '" data-side="budget"><div class="tier-side-head"><span class="tier-side-chip">예산 기준</span><span class="tier-side-tier">Tier ' + bs2.tier + ' (' + bs2.def.label + ')</span><span class="tier-side-amt">' + C.fmtManWon(bs2.vat) + '</span></div><div class="tier-side-desc">' + bdesc + '</div></div>';
+    } else {
+      bd += '<div class="tier-side off" data-side="budget"><div class="tier-side-head"><span class="tier-side-chip">예산 기준</span><span class="tier-side-tier">—</span></div><div class="tier-side-desc">공고 예산 미입력(0 = 비공개/민간) — 방문객 기준만 적용됩니다.</div></div>';
+    }
+    if (j.visitorSide) {
+      var vs2 = j.visitorSide;
+      var vdesc = '예상 방문객 ' + C.fmtNum(j.visitors) + '명 → ' + vs2.def.privateText.replace('예상 방문객 ', '') + ' · VAT 포함 · 공급가 ' + C.tierSupplyRangeText(vs2.tier);
+      bd += '<div class="tier-side' + (winV ? ' win' : '') + '" data-side="visitors"><div class="tier-side-head"><span class="tier-side-chip">방문객 기준</span><span class="tier-side-tier">Tier ' + vs2.tier + ' (' + vs2.def.label + ')</span><span class="tier-side-amt">' + C.tierRangeText(vs2.tier) + '</span></div><div class="tier-side-desc">' + vdesc + '</div></div>';
+    } else {
+      bd += '<div class="tier-side off" data-side="visitors"><div class="tier-side-head"><span class="tier-side-chip">방문객 기준</span><span class="tier-side-tier">—</span></div><div class="tier-side-desc">방문객 수 미입력 — 예산 기준만 적용됩니다.</div></div>';
+    }
+    if (j.finalTier !== null) {
+      var dline;
+      if (j.budgetSide && j.visitorSide) {
+        if (j.tie) {
+          dline = '예산 기준 Tier ' + j.budgetSide.tier + ' = 방문객 기준 Tier ' + j.visitorSide.tier + ' → 동일 구간 · ' +
+            (j.basis === 'budget' ? '예산 3% 금액 적용' : '3%가 구간 하한 미만이라 방문객 구간 금액 적용');
+        } else if (j.basis === 'budget') {
+          dline = '예산 기준 Tier ' + j.budgetSide.tier + ' > 방문객 기준 Tier ' + j.visitorSide.tier + ' → 더 큰 쪽 <b>예산 기준 Tier ' + j.finalTier + '</b> 적용';
+        } else {
+          dline = '방문객 기준 Tier ' + j.visitorSide.tier + ' > 예산 기준 Tier ' + j.budgetSide.tier + ' → 더 큰 쪽 <b>방문객 기준 Tier ' + j.finalTier + '</b> 적용';
+        }
+      } else if (j.budgetSide) {
+        dline = '공고 예산만 입력 → <b>예산 기준 Tier ' + j.finalTier + '</b> 적용 (방문객 수를 넣으면 더 큰 쪽으로 다시 판정)';
+      } else {
+        dline = '공고 예산 미입력(비공개·민간) → <b>방문객 기준 Tier ' + j.finalTier + '</b> 적용';
+      }
+      bd += '<div class="tier-decision">' + dline + '</div>';
+    } else {
+      bd += '<div class="tier-decision">공고 예산 또는 예상 방문객 수를 입력하면 판정이 시작됩니다.</div>';
+    }
+    el('tierBreakdown').innerHTML = bd;
+
+    /* 옵션 추가 + 합계 (Tier 정액 + 옵션) */
+    renderXOpts('tier', xoptStates.tier.days);
+    el('tierOptDaysVal').textContent = xoptStates.tier.days + '일';
+    el('tierOptDaysHint').textContent = xoptStates.tier.days + '일 기준 — 현장 인력 1인당 ' + C.fmtWon(400000 * xoptStates.tier.days) + '(PM) · ' + C.fmtWon(300000 * xoptStates.tier.days) + '(기술) · ' + C.fmtWon(180000 * xoptStates.tier.days) + '(안내)';
+    var alInput = el('tierAlimtalkInput');
+    if (alInput && document.activeElement !== alInput) alInput.value = String(xoptStates.tier.alimtalk);
+    el('tierAlimHint').textContent = C.fmtNum(tq.alimtalk.count) + '건 · 실비 ' + C.fmtWon(tq.alimtalk.amount) + ' (7원/건 · VAT 별도 · 합계 미포함)';
+
+    var rw = C.fmtRangeWon;
+    el('tierSumTotal').textContent = rw(tq.totalMin, tq.totalMax);
+    el('tierSumTotal').classList.toggle('range', tq.totalMin !== tq.totalMax);
+    el('tierSumOpt').textContent = C.fmtWon(tq.optSupply);
+    el('tierSumAlim').textContent = C.fmtWon(tq.alimtalk.amount);
+    el('tierSumSupply').textContent = rw(tq.supplyMin, tq.supplyMax);
+    el('tierSumVat').textContent = rw(tq.vatMin, tq.vatMax);
+    if (tq.selfMode) {
+      el('tierSumSw').textContent = '없음 (셀프서비스) · 0원';
+      el('tierTotalPill').textContent = '셀프서비스 추천';
+      el('tierTotalNote').textContent = '주최자 직접 운영 — Tier 정액 없이 옵션 합계만 표시합니다. 셀프서비스 요금은 🛠️ 셀프 담기 탭에서 FREE 0 / SELF BASIC 99만 / SELF PLUS 198만 원으로 계산하세요.';
+    } else if (tq.pending) {
+      el('tierSumSw').textContent = '판정 대기 — 0원';
+      el('tierTotalPill').textContent = '판정 대기';
+      el('tierTotalNote').textContent = 'Tier 판정 대기 중 — 지금 숫자는 옵션 합계만 반영된 값입니다. ② 공고 예산 또는 ③ 예상 방문객 수를 입력하면 Tier 정액이 더해집니다.';
+    } else {
+      el('tierSumSw').textContent = rw(tq.swVatMin, tq.swVatMax);
+      el('tierTotalPill').textContent = 'Tier ' + tq.tier + ' · ' + (tq.basis === 'budget' ? '예산 기준' : '방문객 기준');
+      el('tierTotalNote').textContent = tq.ranged
+        ? '방문객 기준 구간(Tier ' + tq.tier + ' ' + C.tierRangeText(tq.tier) + ')의 하한~상한 전체 범위로 표시 · 옵션 공급가와 옵션 VAT 10%(' + C.fmtWon(tq.optVat) + ')는 양 끝에 동일하게 더했습니다.'
+        : '확정 Tier ' + tq.tier + ' 정액(VAT 포함) + 옵션 공급가 ' + C.fmtWon(tq.optSupply) + ' + 옵션 VAT 10% ' + C.fmtWon(tq.optVat) + ' 합산.';
+    }
+  }
+
+  /* ══════════════ 🛠️ 셀프 담기 (컴인·컴쇼) UI ══════════════ */
+  var SPREFIX = 'cself_';
+  var SELF_KEYS = ['waiting', 'stamp', 'prereserve', 'report', 'extraDays', 'eval', 'bingo', 'ttaechang', 'alimtalk'];
+
+  function sanitizeSelf(s) {
+    ['waiting', 'prereserve', 'report', 'eval', 'bingo', 'ttaechang'].forEach(function (k) { s[k] = !!s[k]; });
+    if (['none', 'basic', 'pro'].indexOf(s.stamp) < 0) s.stamp = 'none';
+    s.extraDays = clampInt(s.extraDays, 0, 12, 0);
+    s.alimtalk = clampInt(s.alimtalk, 0, 99999, 0);
+    return s;
+  }
+  function loadSelf() {
+    var s = C.selfDefaultState();
+    try {
+      SELF_KEYS.forEach(function (k) {
+        var raw = window.localStorage.getItem(SPREFIX + k);
+        if (raw === null) return;
+        if (typeof s[k] === 'boolean') s[k] = (raw === '1' || raw === 'true');
+        else if (typeof s[k] === 'number') { var n = Number(raw); if (isFinite(n)) s[k] = n; }
+        else s[k] = raw;
+      });
+    } catch (e) {}
+    return sanitizeSelf(s);
+  }
+  function saveSelf(k) {
+    try {
+      var v = selfState[k];
+      window.localStorage.setItem(SPREFIX + k, typeof v === 'boolean' ? (v ? '1' : '0') : String(v));
+    } catch (e) {}
+  }
+  function saveSelfAll() { SELF_KEYS.forEach(saveSelf); }
+  var selfState = loadSelf();
+
+  function buildSelfLists() {
+    el('selfPresets').innerHTML = C.SELF.PRESETS.map(function (p) {
+      return '<button type="button" class="preset" data-selfpreset="' + p.id + '">' +
+        '<span class="preset-name">' + p.name + '</span>' +
+        '<span class="preset-sub">' + p.sub + '</span></button>';
+    }).join('');
+
+    el('selfFreeList').innerHTML = C.SELF.FREE.map(function (f) {
+      return '<div class="locked">' +
+        '<span class="lock-check" aria-hidden="true">✓</span>' +
+        '<span class="item-body"><span class="item-name">' + f.name + '</span><span class="item-desc">' + f.desc + '</span></span>' +
+        '<span class="free-pill">0원 포함</span></div>';
+    }).join('');
+
+    var html = '';
+    C.SELF.COMMIN.forEach(function (d) {
+      if (d.kind === 'stamp') {
+        html += '<div class="item item-stamp" data-selfcard="stamp">' +
+          '<div class="item-head"><span class="item-body"><span class="item-name">' + d.name + '</span><span class="item-desc">' + d.desc + '</span></span>' +
+          '<span class="item-price" data-selfprice="stamp"></span></div>' +
+          '<div class="seg seg-stamp" role="radiogroup" aria-label="스탬프투어 택1">' +
+          '<button type="button" class="seg-btn" role="radio" aria-checked="false" data-selfstamp="none"><b>해제</b><small>선택 안 함</small></button>' +
+          '<button type="button" class="seg-btn" role="radio" aria-checked="false" data-selfstamp="basic"><b>기본</b><small>50만 원 · 6곳</small></button>' +
+          '<button type="button" class="seg-btn" role="radio" aria-checked="false" data-selfstamp="pro"><b>프로</b><small>90만 원 · 인증</small></button>' +
+          '</div></div>';
+      } else if (d.kind === 'days') {
+        html += '<div class="item" data-selfcard="extraDays">' +
+          '<div class="item-head"><span class="item-body"><span class="item-name">' + d.name + '</span><span class="item-desc" data-selfdaystext>' + d.desc + '</span></span>' +
+          '<span class="item-price" data-selfprice="extraDays"></span></div>' +
+          '<div class="self-step-row"><span class="extra-label">추가 일수</span>' +
+          '<div class="stepper"><button type="button" data-selfstep="-1" data-selfkey="extraDays" aria-label="추가 일수 줄이기">−</button>' +
+          '<span class="qty" data-selfval="extraDays">0</span>' +
+          '<button type="button" data-selfstep="1" data-selfkey="extraDays" aria-label="추가 일수 늘리기">+</button></div>' +
+          '<span class="extra-note">기본 3일 포함 · +1일당 100,000원</span></div></div>';
+      } else {
+        html += '<div class="item" data-selfcard="' + d.key + '">' +
+          '<button type="button" class="item-toggle" data-selftoggle="' + d.key + '" aria-pressed="false">' +
+          '<span class="box" aria-hidden="true"></span>' +
+          '<span class="item-body"><span class="item-name">' + d.name + '</span><span class="item-desc">' + d.desc + '</span></span>' +
+          '<span class="item-price" data-selfprice="' + d.key + '"></span></button></div>';
+      }
+    });
+    el('selfComminList').innerHTML = html;
+
+    var h2 = '';
+    C.SELF.COMSHOW.forEach(function (d) {
+      h2 += '<div class="item" data-selfcard="' + d.key + '">' +
+        '<button type="button" class="item-toggle" data-selftoggle="' + d.key + '" aria-pressed="false">' +
+        '<span class="box" aria-hidden="true"></span>' +
+        '<span class="item-body"><span class="item-name">' + d.name + '</span><span class="item-desc">' + d.desc + '</span></span>' +
+        '<span class="item-price" data-selfprice="' + d.key + '"></span></button></div>';
+    });
+    el('selfComshowList').innerHTML = h2;
+  }
+
+  function renderSelf() {
+    selfState = sanitizeSelf(selfState);
+    var c = C.calcSelf(selfState);
+    var tq = C.calcSelfTotal(c, xoptStates.self, selfState.alimtalk);
+    var lineMap = {};
+    c.lines.forEach(function (l) { lineMap[l.key] = l; });
+
+    var actP = C.activeSelfPreset(selfState);
+    Array.prototype.forEach.call(document.querySelectorAll('#selfPresets .preset'), function (b) {
+      b.classList.toggle('active', b.getAttribute('data-selfpreset') === actP);
+    });
+
+    C.SELF.COMMIN.forEach(function (d) {
+      var card = document.querySelector('[data-selfcard="' + d.key + '"]');
+      if (!card) return;
+      var pEl = document.querySelector('[data-selfprice="' + d.key + '"]');
+      if (d.kind === 'stamp') {
+        var on = selfState.stamp !== 'none';
+        card.classList.toggle('on', on);
+        Array.prototype.forEach.call(document.querySelectorAll('[data-selfstamp]'), function (b) {
+          var act = b.getAttribute('data-selfstamp') === selfState.stamp;
+          b.classList.toggle('active', act);
+          b.setAttribute('aria-checked', act ? 'true' : 'false');
+        });
+        var sLine = lineMap['stamp'];
+        if (on && sLine) pEl.innerHTML = '<span class="item-amt">' + C.fmtWon(sLine.amount) + '</span><span class="item-base">' + sLine.name + ' · ' + sLine.desc + '</span>';
+        else pEl.innerHTML = '<span class="item-amt dim">50만 / 90만 원</span>';
+      } else if (d.kind === 'days') {
+        var ex = selfState.extraDays > 0;
+        card.classList.toggle('on', ex);
+        var vEl = document.querySelector('[data-selfval="extraDays"]');
+        if (vEl) vEl.textContent = String(selfState.extraDays);
+        var dTxt = document.querySelector('[data-selfdaystext]');
+        if (dTxt) dTxt.textContent = d.desc + ' · 현재 총 ' + c.days + '일';
+        if (ex && lineMap['extraDays']) pEl.innerHTML = '<span class="item-amt">' + C.fmtWon(lineMap['extraDays'].amount) + '</span><span class="item-base">+' + selfState.extraDays + '일 · 총 ' + c.days + '일</span>';
+        else pEl.innerHTML = '<span class="item-amt dim">+100,000원 / 일</span>';
+      } else {
+        var selected = !!selfState[d.key];
+        card.classList.toggle('on', selected);
+        var tbtn = document.querySelector('[data-selftoggle="' + d.key + '"]');
+        if (tbtn) tbtn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+        if (selected && lineMap[d.key]) pEl.innerHTML = '<span class="item-amt">' + C.fmtWon(lineMap[d.key].amount) + '</span>';
+        else pEl.innerHTML = '<span class="item-amt dim">' + C.fmtWon(d.price) + '</span>';
+      }
+    });
+
+    C.SELF.COMSHOW.forEach(function (d) {
+      var card = document.querySelector('[data-selfcard="' + d.key + '"]');
+      if (!card) return;
+      var selected = !!selfState[d.key];
+      card.classList.toggle('on', selected);
+      var tbtn = document.querySelector('[data-selftoggle="' + d.key + '"]');
+      if (tbtn) tbtn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+      var pEl = document.querySelector('[data-selfprice="' + d.key + '"]');
+      var price = C.SELF.COMSHOW_PRICES[d.key];
+      if (selected) pEl.innerHTML = '<span class="item-amt">' + C.fmtWon(price) + '</span>' + (c.bundleApplied ? '<span class="item-base">묶음팩 적용 — 포함</span>' : '');
+      else pEl.innerHTML = '<span class="item-amt dim">' + C.fmtWon(price) + '</span>';
+    });
+
+    var bb = el('selfBundleBanner');
+    bb.classList.toggle('applied', !!c.bundleApplied);
+    if (c.bundleApplied) {
+      bb.textContent = '★ 컴쇼 올인원 3종 묶음팩 적용 — 개별 합 110만 원 → 80만 원 (-30만 원 · 27% 할인 · VAT 포함 88만 원) · "2개 값에 1개 무료"';
+    } else {
+      bb.textContent = '컴쇼 3종을 모두 담으면 3종 묶음팩(컴쇼 올인원)이 자동 적용됩니다 — 개별 합 110만 원 → 80만 원 (30만 원 할인) · 현재 ' + c.comshowCount + '/3종';
+    }
+
+    var aInput = el('selfAlimtalkInput');
+    if (aInput && document.activeElement !== aInput) aInput.value = String(selfState.alimtalk);
+    el('selfAlimtalkHint').textContent = C.fmtNum(c.alimtalk.count) + '건 · 예상 실비 ' + C.fmtWon(c.alimtalk.amount) + ' (7원/건 · VAT 별도 · 합계 미포함)';
+    el('selfAlimtalkAmt').textContent = C.fmtWon(c.alimtalk.amount);
+
+    renderXOpts('self', tq.days);
+    el('selfOptDaysHint').textContent = tq.days + '일 기준 (기본 3일' + (tq.extraDays > 0 ? ' + 연장 ' + tq.extraDays + '일' : '') + ')';
+    el('selfSwAmt').textContent = C.fmtWon(tq.swSupply);
+    el('selfOptAmt').textContent = C.fmtWon(tq.optSupply);
+    el('selfSupply').textContent = C.fmtWon(tq.supply);
+    el('selfVat').textContent = C.fmtWon(tq.vat);
+    el('selfTotal').textContent = C.fmtWon(tq.total);
+    var bp = el('selfBundlePill');
+    bp.textContent = c.bundleApplied ? '★ 묶음팩 -30만 원 적용' : '묶음팩 ' + c.comshowCount + '/3';
+    bp.classList.toggle('off', !c.bundleApplied);
+  }
+
+  function resetSelf() {
+    selfState = C.selfDefaultState();
+    xoptStates.self = xoptDefaults();
+    saveSelfAll();
+    saveXOptAll('self');
+    renderSelf();
+    showToast('셀프 담기를 비웠습니다. (FREE 0원만 유지)');
+  }
+
+  function doSelfCopy() {
+    var c = C.calcSelf(selfState);
+    var tq = C.calcSelfTotal(c, xoptStates.self, selfState.alimtalk);
+    var text = C.buildSelfSummaryText(c, tq);
+    copyText(text).then(function (ok) {
+      if (ok) showToast('복사 완료! 카톡·메일에 붙여넣으세요.');
+      else openFallback(text);
+    });
+  }
+
+  /* ══════════════ 공통 옵션 섹션 (Tier · 셀프 · MICE 탭 재사용) ══════════════ */
+  var XOPT_PREFIX = { tier: 'ctopt_', self: 'csopt_', mice: 'cmopt_' };
+  var XOPT_DEFS = C.COMMON_OPT_DEFS;
+
+  function xoptDef(key) { return C.commonOptDef(key); }
+  function xoptDefaults() {
+    var o = {};
+    XOPT_DEFS.forEach(function (d) { o[d.key] = 0; });
+    o.days = 3; o.alimtalk = 0;
+    return o;
+  }
+  function loadXOpt(group) {
+    var pre = XOPT_PREFIX[group];
+    var o = xoptDefaults();
+    try {
+      XOPT_DEFS.forEach(function (d) {
+        var raw = window.localStorage.getItem(pre + d.key);
+        if (raw !== null && isFinite(Number(raw))) o[d.key] = clampInt(Number(raw), 0, 99999, 0);
+      });
+      var rd = window.localStorage.getItem(pre + 'days');
+      if (rd !== null && isFinite(Number(rd))) o.days = clampInt(Number(rd), 1, 14, 3);
+      var ra = window.localStorage.getItem(pre + 'alimtalk');
+      if (ra !== null && isFinite(Number(ra))) o.alimtalk = clampInt(Number(ra), 0, 99999, 0);
+    } catch (e) {}
+    return o;
+  }
+  function saveXOptVal(group, key, val) {
+    try { window.localStorage.setItem(XOPT_PREFIX[group] + key, String(val)); } catch (e) {}
+  }
+  function saveXOptAll(group) {
+    var o = xoptStates[group];
+    XOPT_DEFS.forEach(function (d) { saveXOptVal(group, d.key, o[d.key]); });
+    saveXOptVal(group, 'days', o.days);
+    saveXOptVal(group, 'alimtalk', o.alimtalk);
+  }
+  var xoptStates = { tier: loadXOpt('tier'), self: loadXOpt('self'), mice: loadXOpt('mice') };
+  function rerenderOptGroup(g) {
+    if (g === 'tier') renderTier();
+    else if (g === 'self') renderSelf();
+    else renderMice();
+  }
+
+  function buildXOptList(containerId, group) {
+    var html = '';
+    XOPT_DEFS.forEach(function (o) {
+      var xk = group + ':' + o.key;
+      html += '<div class="opt" data-xoptcard="' + xk + '">' +
+        '<div class="opt-body"><span class="opt-name">' + o.name + '</span><span class="opt-desc" data-xoptdesc="' + xk + '">' + o.desc + '</span></div>' +
+        '<div class="opt-ctrl"><div class="stepper">' +
+        '<button type="button" data-xoptstep="-1" data-xoptgroup="' + group + '" data-xoptkey="' + o.key + '" aria-label="' + o.name + ' 줄이기">−</button>' +
+        '<input class="qty-input' + (o.step >= 100 ? ' wide' : '') + '" type="number" inputmode="numeric" min="0" max="99999" step="' + o.step + '" data-xoptinput="' + xk + '" aria-label="' + o.name + ' 수량">' +
+        '<button type="button" data-xoptstep="1" data-xoptgroup="' + group + '" data-xoptkey="' + o.key + '" aria-label="' + o.name + ' 늘리기">+</button>' +
+        '</div><span class="opt-amt" data-xoptamt="' + xk + '">0원</span></div></div>';
+    });
+    el(containerId).innerHTML = html;
+  }
+
+  function renderXOpts(group, days) {
+    var opts = xoptStates[group];
+    var res = C.calcOptions(opts, days, 0);
+    var lineMap = {};
+    res.lines.forEach(function (l) { lineMap[l.key] = l; });
+    XOPT_DEFS.forEach(function (o) {
+      var xk = group + ':' + o.key;
+      var card = document.querySelector('[data-xoptcard="' + xk + '"]');
+      if (!card) return;
+      var input = document.querySelector('[data-xoptinput="' + xk + '"]');
+      var amtEl = document.querySelector('[data-xoptamt="' + xk + '"]');
+      var descEl = document.querySelector('[data-xoptdesc="' + xk + '"]');
+      var qty = opts[o.key] || 0;
+      var line = lineMap[o.key];
+      card.classList.toggle('on', qty > 0);
+      if (input && document.activeElement !== input && input.value !== String(qty)) input.value = String(qty);
+      if (descEl) descEl.textContent = o.perDay ? o.desc + ' (' + days + '일 = ' + C.fmtWon(o.price * days) + '/인)' : o.desc;
+      if (qty > 0 && line) {
+        amtEl.className = 'opt-amt';
+        amtEl.innerHTML = C.fmtWon(line.amount) + (o.ref ? ' <span class="tag tag-ref">' + o.ref + '</span>' : '');
+      } else {
+        amtEl.className = 'opt-amt zero';
+        amtEl.textContent = '0원';
+      }
+    });
+  }
+
+  function handleXOptInput(e, isChange) {
+    var target = e.target;
+    if (!target || !target.getAttribute) return;
+    var xk = target.getAttribute('data-xoptinput');
+    if (xk) {
+      var parts = xk.split(':');
+      var g = parts[0], k = parts[1];
+      var v = Number(target.value);
+      if (!isFinite(v)) v = 0;
+      xoptStates[g][k] = clampInt(isChange ? Math.round(v) : Math.floor(v), 0, 99999, 0);
+      saveXOptVal(g, k, xoptStates[g][k]);
+      rerenderOptGroup(g);
+      return;
+    }
+    var ag = target.getAttribute('data-xaliminput');
+    if (ag) {
+      var av = Number(target.value);
+      if (!isFinite(av)) av = 0;
+      xoptStates[ag].alimtalk = clampInt(isChange ? Math.round(av) : Math.floor(av), 0, 99999, 0);
+      saveXOptVal(ag, 'alimtalk', xoptStates[ag].alimtalk);
+      rerenderOptGroup(ag);
+    }
+  }
+  document.addEventListener('input', function (e) { handleXOptInput(e, false); });
+  document.addEventListener('change', function (e) { handleXOptInput(e, true); });
+
+  /* ══════════════ 🏛️ MICE 등록 탭 UI (ComminMiceCalc) ══════════════ */
+  var MPREFIX = 'cmice_';
+  var miceState = loadMice();
+
+  function loadMice() {
+    var s = M.sampleState();
+    try {
+      Object.keys(s).forEach(function (k) {
+        var raw = window.localStorage.getItem(MPREFIX + k);
+        if (raw === null) return;
+        if (typeof s[k] === 'boolean') s[k] = (raw === '1' || raw === 'true');
+        else if (typeof s[k] === 'number') { var n = Number(raw); if (isFinite(n)) s[k] = n; }
+        else s[k] = raw;
+      });
+    } catch (e) {}
+    return M.sanitize(s);
+  }
+  function saveMice(k) {
+    try {
+      var v = miceState[k];
+      window.localStorage.setItem(MPREFIX + k, typeof v === 'boolean' ? (v ? '1' : '0') : String(v));
+    } catch (e) {}
+  }
+  function saveMiceAll() { Object.keys(miceState).forEach(saveMice); }
+  function setMiceField(k, v) { miceState[k] = v; saveMice(k); renderMice(); }
+  function miceEsc(t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function buildMiceUI() {
+    el('micePresets').innerHTML = M.PRESETS.map(function (p) {
+      return '<button type="button" class="preset" data-micepreset="' + p.id + '">' +
+        '<span class="preset-name">' + miceEsc(p.name) + '</span>' +
+        '<span class="preset-sub">' + miceEsc(p.sub) + '</span></button>';
+    }).join('');
+    el('miceModeSeg').innerHTML = M.MODES.map(function (m, i) {
+      return '<button type="button" class="seg-btn' + (i >= 3 ? ' wide' : '') + '" role="radio" aria-checked="false" data-micemode="' + m.key + '">' +
+        '<b>' + m.btn + '</b><small>' + m.sub + '</small></button>';
+    }).join('');
+    el('miceKioskSeg').innerHTML =
+      '<button type="button" class="seg-btn" role="radio" aria-checked="false" data-micekiosk="mini"><b>미니 키오스크</b><small>현재 150,000원 / 대</small></button>' +
+      '<button type="button" class="seg-btn" role="radio" aria-checked="false" data-micekiosk="stand"><b>스탠드 키오스크</b><small>현재 300,000원 / 대</small></button>';
+
+    function itemCardHTML(it) {
+      var tag = M.TAGS[it.tag];
+      return '<div class="ic" data-mic="' + it.key + '">' +
+        '<div class="ic-head"><div class="ic-title"><span class="ic-name">' + miceEsc(it.name) + '</span>' +
+        '<span class="tag ' + tag.cls + '">' + tag.label + '</span></div>' +
+        '<span class="ic-amt" data-mamt="' + it.key + '">0원</span></div>' +
+        '<div class="ic-desc">' + miceEsc(it.desc) + '</div>' +
+        '<div class="ic-unitrow"><span class="ic-ulabel">적용 단가</span>' +
+        '<span class="ic-unit" data-munit="' + it.key + '">0원</span>' +
+        '<input class="unit-input hidden" type="number" inputmode="numeric" min="0" step="' + it.uStep + '" data-munitinput="' + it.key + '" aria-label="' + miceEsc(it.name) + ' 직접입력 단가 (원)">' +
+        '<span class="ic-cur" data-mcur="' + it.key + '"></span>' +
+        '<span class="chip" data-mchip="' + it.key + '"></span></div>' +
+        '<div class="ic-ctrl"><div class="stepper">' +
+        '<button type="button" data-mqstep="-1" data-mqkey="' + it.qtyKey + '" aria-label="' + it.qtyLabel + ' 줄이기">−</button>' +
+        '<input class="qty-input' + (it.step >= 50 ? ' wide' : '') + '" type="number" inputmode="numeric" min="0" step="' + it.step + '" data-mqinput="' + it.qtyKey + '" aria-label="' + miceEsc(it.name) + ' ' + it.qtyLabel + '">' +
+        '<button type="button" data-mqstep="1" data-mqkey="' + it.qtyKey + '" aria-label="' + it.qtyLabel + ' 늘리기">+</button>' +
+        '</div><span class="ic-uname">' + it.qtyLabel + ' (' + it.unit + ')</span>' +
+        '<span class="ic-qmeta" data-mqmeta="' + it.key + '"></span></div>' +
+        '<div class="ic-rec">' + miceEsc(it.rec) + '</div>' +
+        '</div>';
+    }
+    function pgCardHTML() {
+      var p = M.PG_ITEM, tag = M.TAGS[p.tag];
+      return '<div class="ic" data-mic="pg">' +
+        '<div class="ic-head"><div class="ic-title"><span class="ic-name">' + miceEsc(p.name) + '</span>' +
+        '<span class="tag ' + tag.cls + '">' + tag.label + '</span></div>' +
+        '<span class="ic-amt" data-mamt="pg">0원</span></div>' +
+        '<div class="ic-desc">고객 결제액에서 별도 차감·정산 — 공급가에 미포함</div>' +
+        '<div class="ic-unitrow"><span class="ic-ulabel">적용 수수료율</span>' +
+        '<span class="ic-unit" data-munit="pg">0%</span>' +
+        '<input class="unit-input hidden" type="number" inputmode="decimal" min="0" max="30" step="0.05" data-munitinput="pg" aria-label="PG 수수료율 직접입력 (%)">' +
+        '<span class="ic-cur" data-mcur="pg"></span>' +
+        '<span class="chip" data-mchip="pg"></span></div>' +
+        '<div class="ic-ctrl"><label class="ic-ulabel" for="micePayInput">유료 등록 결제액</label>' +
+        '<span class="pay-wrap"><input id="micePayInput" class="pay-input" type="number" inputmode="numeric" min="0" step="100000" value="0" aria-label="유료 등록 결제액 (원)"><span>원</span></span>' +
+        '<span class="ic-qmeta" data-mqmeta="pg"></span></div>' +
+        '<div class="ic-rec">' + miceEsc(p.rec) + '</div>' +
+        '</div>';
+    }
+    var html = '';
+    M.GROUPS.forEach(function (g) {
+      var cards = '';
+      M.ITEMS.forEach(function (it) { if (it.grp === g.key) cards += itemCardHTML(it); });
+      if (g.key === 'pay') cards += pgCardHTML();
+      html += '<section class="card grp" data-mgrp="' + g.key + '">' +
+        '<div class="card-head"><div class="card-head-title"><span class="t-emoji" aria-hidden="true">' + g.icon + '</span><h2>' + miceEsc(g.name) + '</h2></div>' +
+        '<span class="grp-sub" data-mgrpsub="' + g.key + '"></span></div>' +
+        '<p class="tier-sub">' + miceEsc(g.desc) + '</p>' +
+        '<div class="item-list">' + cards + '</div></section>';
+    });
+    el('miceItemSections').innerHTML = html;
+  }
+
+  function renderMice() {
+    miceState = M.sanitize(miceState);
+    var q = M.calcQuote(miceState);
+    var lineMap = {};
+    q.lines.forEach(function (l) { lineMap[l.key] = l; });
+    var mq = C.calcMiceTotal(q, xoptStates.mice);
+
+    var active = M.activePreset(miceState);
+    Array.prototype.forEach.call(document.querySelectorAll('#micePresets .preset'), function (b) {
+      b.classList.toggle('active', b.getAttribute('data-micepreset') === active);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#miceModeSeg .seg-btn'), function (b) {
+      var act = b.getAttribute('data-micemode') === miceState.mode;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-checked', act ? 'true' : 'false');
+    });
+    el('miceModeHint').textContent = M.modeHint(miceState);
+    el('miceDaysVal').textContent = miceState.days + '일';
+    el('miceDaysHint').textContent = '현장 STAFF ' + miceState.qStaff + '명 × ' + q.days + '일 = ' + (miceState.qStaff * q.days) + '인·일 · 키오스크 단가는 1대·3일 기준 · 공통 옵션 인력도 ' + q.days + '일 곱';
+    Array.prototype.forEach.call(document.querySelectorAll('#miceKioskSeg .seg-btn'), function (b) {
+      var act = b.getAttribute('data-micekiosk') === miceState.kioskType;
+      b.classList.toggle('active', act);
+      b.setAttribute('aria-checked', act ? 'true' : 'false');
+    });
+    el('miceKioskHint').textContent = '현재가 기준: ' + (miceState.kioskType === 'stand' ? '스탠드 키오스크 300,000원/대' : '미니 키오스크 150,000원/대') +
+      ' — 권장가 모드는 발권 패키지 단가(25~35만/대)가 적용됩니다.';
+
+    var isCustom = miceState.mode === 'custom';
+    M.ITEMS.forEach(function (it) {
+      var line = lineMap[it.key];
+      var unitEl = document.querySelector('[data-munit="' + it.key + '"]');
+      var unitInp = document.querySelector('[data-munitinput="' + it.key + '"]');
+      var curEl = document.querySelector('[data-mcur="' + it.key + '"]');
+      var chipEl = document.querySelector('[data-mchip="' + it.key + '"]');
+      var amtEl = document.querySelector('[data-mamt="' + it.key + '"]');
+      var qInp = document.querySelector('[data-mqinput="' + it.qtyKey + '"]');
+      var metaEl = document.querySelector('[data-mqmeta="' + it.key + '"]');
+      var card = document.querySelector('[data-mic="' + it.key + '"]');
+      unitEl.classList.toggle('hidden', isCustom);
+      unitInp.classList.toggle('hidden', !isCustom);
+      unitEl.textContent = M.fmtWon(line.unit);
+      if (document.activeElement !== unitInp) unitInp.value = String(Math.round(Number(miceState['c_' + it.key]) || 0));
+      curEl.textContent = '현재 ' + M.fmtWon(line.baseUnit);
+      var ud = M.unitDiff(line.unit, line.baseUnit);
+      chipEl.className = 'chip ' + ud.cls;
+      chipEl.textContent = ud.text;
+      amtEl.textContent = M.fmtWon(line.amount);
+      card.classList.toggle('zero', line.amount === 0);
+      if (document.activeElement !== qInp) qInp.value = String(miceState[it.qtyKey]);
+      metaEl.textContent = it.perDay ? (miceState[it.qtyKey] + '명 × ' + q.days + '일 = ' + line.qty + ' ' + it.unit) : '';
+    });
+
+    var pgUnit = document.querySelector('[data-munit="pg"]'), pgUnitInp = document.querySelector('[data-munitinput="pg"]');
+    pgUnit.classList.toggle('hidden', isCustom);
+    pgUnitInp.classList.toggle('hidden', !isCustom);
+    pgUnit.textContent = M.fmtRate(q.pgRate);
+    if (document.activeElement !== pgUnitInp) pgUnitInp.value = String(miceState.c_pg);
+    document.querySelector('[data-mcur="pg"]').textContent = '현재 ' + M.fmtRate(q.pgBaseRate);
+    var pd = M.rateDiff(q.pgRate, q.pgBaseRate);
+    var pgChip = document.querySelector('[data-mchip="pg"]');
+    pgChip.className = 'chip ' + pd.cls;
+    pgChip.textContent = pd.text;
+    document.querySelector('[data-mamt="pg"]').textContent = M.fmtWon(q.pgFee);
+    document.querySelector('[data-mic="pg"]').classList.toggle('zero', q.pgFee === 0);
+    var payInp = el('micePayInput');
+    if (document.activeElement !== payInp) payInp.value = String(miceState.qPay);
+    document.querySelector('[data-mqmeta="pg"]').textContent = '결제액 ' + M.fmtWon(q.pay) + ' × ' + M.fmtRate(q.pgRate) +
+      (Math.abs(q.pgRate - q.pgBaseRate) > 1e-9 ? ' — 현재 2.5% 기준 ' + M.fmtWon(q.pgBaseFee) : '');
+
+    M.GROUPS.forEach(function (g) {
+      var gr = q.groups[g.key];
+      document.querySelector('[data-mgrpsub="' + g.key + '"]').textContent = M.fmtWon(gr.amount) + ' · 현재 ' + M.fmtWon(gr.baseAmount) + (g.key === 'pay' ? ' · PG 별도' : '');
+    });
+
+    /* 컴인 공통 옵션 */
+    renderXOpts('mice', q.days);
+    el('miceOptDaysHint').textContent = q.days + '일 기준';
+
+    /* 합계 — MICE 등록 + 추가 옵션 */
+    el('miceTotalPill').textContent = q.modeInfo.full;
+    el('miceBadgeText').textContent = M.badgeText(q);
+    el('miceBadge').className = 'sum-badge' + M.badgeClass(q);
+    el('miceSumTotal').textContent = C.fmtWon(mq.total);
+    el('miceSumBase').textContent = C.fmtWon(mq.baseSupply);
+    el('miceSumOpt').textContent = C.fmtWon(mq.optSupply);
+    el('miceSumAlim').textContent = C.fmtWon(mq.alimtalk.amount);
+    el('miceSumPg').textContent = C.fmtWon(mq.pgFee);
+    el('miceSumSupply').textContent = C.fmtWon(mq.supply);
+    el('miceSumVat').textContent = C.fmtWon(mq.vat);
+    el('miceSumCur').textContent = C.fmtWon(mq.curSupply);
+    var diffEl = el('miceSumDiff');
+    diffEl.textContent = M.fmtSignedWon(mq.diff) + ' (' + M.fmtChange(mq.diffRate) + ')';
+    diffEl.className = 'd-amt' + (mq.diff > 0 ? ' up' : (mq.diff < 0 ? ' down' : ''));
+  }
+
+  function resetMice() {
+    miceState = M.clearState();
+    xoptStates.mice = xoptDefaults();
+    saveMiceAll();
+    saveXOptAll('mice');
+    renderMice();
+    showToast('MICE 계산을 기본값(500명·1일 포럼 · 권장가 하한)으로 되돌렸습니다.');
+  }
+
+  function doMiceCopy() {
+    var q = M.calcQuote(miceState);
+    var mq = C.calcMiceTotal(q, xoptStates.mice);
+    var text = M.buildQuoteText(q) + '\n\n' + C.buildMiceOptionsText(mq);
+    copyText(text).then(function (ok) {
+      if (ok) showToast('복사 완료! 카톡·메일에 붙여넣으세요.');
+      else openFallback(text);
+    });
+  }
+
+  function handleMiceItemInput(target) {
+    if (!target || !target.getAttribute) return;
+    var qk = target.getAttribute('data-mqinput');
+    if (qk) {
+      var lim = M.QTY_LIMITS[qk] || [0, 100000];
+      var v = Number(target.value);
+      if (!isFinite(v)) v = 0;
+      miceState[qk] = M.clampInt(v, lim[0], lim[1], 0);
+      saveMice(qk);
+      renderMice();
+      return;
+    }
+    var uk = target.getAttribute('data-munitinput');
+    if (uk) {
+      if (uk === 'pg') {
+        var pv = Number(target.value);
+        if (!isFinite(pv)) pv = 0;
+        miceState.c_pg = Math.max(0, Math.min(30, pv));
+        saveMice('c_pg');
+        renderMice();
+      } else {
+        var uv = Math.floor(Number(target.value));
+        if (!isFinite(uv)) uv = 0;
+        var cl = M.CUSTOM_LIMITS[uk] || [0, 100000000];
+        miceState['c_' + uk] = Math.max(cl[0], Math.min(cl[1], uv));
+        saveMice('c_' + uk);
+        renderMice();
+      }
+      return;
+    }
+    if (target.getAttribute('id') === 'micePayInput') {
+      var pay = Number(target.value);
+      if (!isFinite(pay)) pay = 0;
+      miceState.qPay = M.clampInt(pay, 0, 100000000000, 0);
+      saveMice('qPay');
+      renderMice();
+    }
+  }
+  el('miceItemSections').addEventListener('input', function (e) { handleMiceItemInput(e.target); });
+  el('miceItemSections').addEventListener('change', function (e) { handleMiceItemInput(e.target); });
+
+  buildMiceUI();
+  buildXOptList('tierOptList', 'tier');
+  buildXOptList('selfOptList', 'self');
+  buildXOptList('miceOptList', 'mice');
+
   /* ── 이벤트 ── */
   document.addEventListener('click', function (e) {
     var t = e.target.closest ? e.target.closest('[data-preset],[data-scale],[data-day],[data-pg],[data-stamp],[data-control],[data-toggle],[data-boothop],[data-optstep],[data-action]') : null;
@@ -1515,9 +3759,74 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
       var act = t.getAttribute('data-action');
       if (act === 'toggle-detail') { detailOpen = !detailOpen; render(); }
       else if (act === 'copy') { doCopy(); }
+      else if (act === 'tier-copy') { doTierCopy(); }
+      else if (act === 'tier-reset') { resetTier(); }
+      else if (act === 'self-copy') { doSelfCopy(); }
+      else if (act === 'self-reset') { resetSelf(); }
+      else if (act === 'mice-copy') { doMiceCopy(); }
+      else if (act === 'mice-reset') { resetMice(); }
       return;
     }
   });
+
+  /* ── Tier · 셀프 · MICE 공통 옵션 이벤트 ── */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-xoptstep],[data-xalimstep],[data-tierdays]') : null;
+    if (!t) return;
+    if (t.hasAttribute('data-xoptstep')) {
+      var g = t.getAttribute('data-xoptgroup'), k = t.getAttribute('data-xoptkey');
+      var d = xoptDef(k);
+      var step = d ? (d.step || 1) : 1;
+      xoptStates[g][k] = clampInt((xoptStates[g][k] || 0) + Number(t.getAttribute('data-xoptstep')) * step, 0, 99999, 0);
+      saveXOptVal(g, k, xoptStates[g][k]);
+      rerenderOptGroup(g);
+      return;
+    }
+    if (t.hasAttribute('data-xalimstep')) {
+      var g2 = t.getAttribute('data-xalimgroup');
+      xoptStates[g2].alimtalk = clampInt((xoptStates[g2].alimtalk || 0) + Number(t.getAttribute('data-xalimstep')), 0, 99999, 0);
+      saveXOptVal(g2, 'alimtalk', xoptStates[g2].alimtalk);
+      rerenderOptGroup(g2);
+      return;
+    }
+    if (t.hasAttribute('data-tierdays')) {
+      xoptStates.tier.days = clampInt((xoptStates.tier.days || 3) + Number(t.getAttribute('data-tierdays')), 1, 14, 3);
+      saveXOptVal('tier', 'days', xoptStates.tier.days);
+      renderTier();
+      return;
+    }
+  });
+
+  /* ── MICE 등록 탭 이벤트 ── */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-micepreset],[data-micemode],[data-micekiosk],[data-mqstep]') : null;
+    if (!t) return;
+    if (t.hasAttribute('data-micepreset')) {
+      var mpid = t.getAttribute('data-micepreset');
+      miceState = M.applyPreset(miceState, mpid);
+      saveMiceAll();
+      renderMice();
+      var mp = null;
+      M.PRESETS.forEach(function (x) { if (x.id === mpid) mp = x; });
+      if (mp) showToast(mp.name + ' 프리셋 적용!');
+      return;
+    }
+    if (t.hasAttribute('data-micemode')) { setMiceField('mode', t.getAttribute('data-micemode')); return; }
+    if (t.hasAttribute('data-micekiosk')) { setMiceField('kioskType', t.getAttribute('data-micekiosk')); return; }
+    if (t.hasAttribute('data-mqstep')) {
+      var mqk = t.getAttribute('data-mqkey');
+      var mstep = 1;
+      M.ITEMS.forEach(function (it) { if (it.qtyKey === mqk) mstep = it.step || 1; });
+      var mlim = M.QTY_LIMITS[mqk] || [0, 100000];
+      var mnv = M.clampInt((miceState[mqk] || 0) + Number(t.getAttribute('data-mqstep')) * mstep, mlim[0], mlim[1], 0);
+      setMiceField(mqk, mnv);
+      return;
+    }
+  });
+
+  el('btnMiceReset').addEventListener('click', resetMice);
+  el('miceDaysMinus').addEventListener('click', function () { if (miceState.days > 1) setMiceField('days', miceState.days - 1); });
+  el('miceDaysPlus').addEventListener('click', function () { if (miceState.days < 14) setMiceField('days', miceState.days + 1); });
 
   el('btnReset').addEventListener('click', function () {
     state = C.clearState();
@@ -1577,6 +3886,92 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
   el('copyModalClose').addEventListener('click', function () { el('copyModal').classList.remove('show'); });
   el('copyModal').addEventListener('click', function (e) { if (e.target === el('copyModal')) el('copyModal').classList.remove('show'); });
 
+  /* ── v3 Tier 판정기 이벤트 ── */
+  el('budgetInput').addEventListener('input', function () {
+    var v = Number(el('budgetInput').value);
+    if (!isFinite(v) || v < 0) v = 0;
+    tierState.budget = clampBudget(Math.round(v * 100000000));
+    saveTier(); renderTier();
+  });
+  el('budgetInput').addEventListener('change', function () {
+    var v = Number(el('budgetInput').value);
+    if (!isFinite(v) || v < 0) v = 0;
+    tierState.budget = clampBudget(Math.round(v * 100) / 100 * 100000000);
+    saveTier(); renderTier();
+  });
+  el('budgetRange').addEventListener('input', function () {
+    var v = Number(el('budgetRange').value);
+    if (!isFinite(v) || v < 0) v = 0;
+    tierState.budget = clampBudget(Math.round(v) * 10000000);
+    saveTier(); renderTier();
+  });
+  el('visitorInput').addEventListener('input', function () {
+    var v = Number(el('visitorInput').value);
+    if (!isFinite(v) || v < 0) v = 0;
+    tierState.visitors = clampInt(v, 0, 10000000, 0);
+    saveTier(); renderTier();
+  });
+  el('visitorInput').addEventListener('change', function () {
+    var v = Number(el('visitorInput').value);
+    if (!isFinite(v) || v < 0) v = 0;
+    tierState.visitors = clampInt(Math.round(v), 0, 10000000, 0);
+    saveTier(); renderTier();
+  });
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-mode],[data-opmode],[data-visitor],[data-promo-toggle]') : null;
+    if (!t) return;
+    if (t.hasAttribute('data-mode')) { setMode(t.getAttribute('data-mode')); return; }
+    if (t.hasAttribute('data-opmode')) { setTierField('opmode', t.getAttribute('data-opmode')); return; }
+    if (t.hasAttribute('data-visitor')) { setTierField('visitors', clampInt(Number(t.getAttribute('data-visitor')), 0, 10000000, 0)); return; }
+    if (t.hasAttribute('data-promo-toggle')) { setTierField('promo', !tierState.promo); return; }
+  });
+
+  /* ── 셀프 담기 이벤트 ── */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-selfpreset],[data-selfstamp],[data-selftoggle],[data-selfstep]') : null;
+    if (!t) return;
+    if (t.hasAttribute('data-selfpreset')) {
+      var spid = t.getAttribute('data-selfpreset');
+      selfState = C.applySelfPreset(selfState, spid);
+      saveSelfAll(); renderSelf();
+      var spp = null;
+      C.SELF.PRESETS.forEach(function (x) { if (x.id === spid) spp = x; });
+      if (spp) showToast(spp.name + ' 프리셋 적용! ' + spp.sub);
+      return;
+    }
+    if (t.hasAttribute('data-selfstamp')) { selfState.stamp = t.getAttribute('data-selfstamp'); saveSelf('stamp'); renderSelf(); return; }
+    if (t.hasAttribute('data-selftoggle')) {
+      var sk2 = t.getAttribute('data-selftoggle');
+      selfState[sk2] = !selfState[sk2];
+      saveSelf(sk2); renderSelf();
+      return;
+    }
+    if (t.hasAttribute('data-selfstep')) {
+      var sk3 = t.getAttribute('data-selfkey');
+      var stepv = Number(t.getAttribute('data-selfstep')) || 0;
+      var mx3 = sk3 === 'extraDays' ? 12 : 99999;
+      selfState[sk3] = clampInt((selfState[sk3] || 0) + stepv, 0, mx3, 0);
+      saveSelf(sk3); renderSelf();
+      return;
+    }
+  });
+
+  function handleSelfQty(e, isChange) {
+    var target = e.target;
+    if (!target || !target.getAttribute) return;
+    var key = target.getAttribute('data-selfinput');
+    if (!key) return;
+    var v = Number(target.value);
+    if (!isFinite(v)) v = 0;
+    selfState[key] = clampInt(isChange ? Math.round(v) : Math.floor(v), 0, 99999, 0);
+    saveSelf(key);
+    renderSelf();
+  }
+  el('selfPanel').addEventListener('input', function (e) { handleSelfQty(e, false); });
+  el('selfPanel').addEventListener('change', function (e) { handleSelfQty(e, true); });
+  el('btnSelfReset').addEventListener('click', resetSelf);
+
   window.addEventListener('resize', scheduleBarPad);
   try {
     var mq = window.matchMedia('(min-width: 1000px)');
@@ -1584,7 +3979,7 @@ input[type=range]{ width:100%; height:36px; margin:8px 0 0; accent-color:var(--m
     else if (mq.addListener) mq.addListener(scheduleBarPad);
   } catch (e) {}
 
-  render();
+  setMode(mode);
 })();
 </script>
 </body>
